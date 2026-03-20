@@ -28,7 +28,7 @@ const services = [
     title: "Tech Expert",
     desc: "Passionate about building scalable solutions and helping others navigate the ever-evolving world of technology. Focused on practical innovation and real-world impact.",
 
-    img: "/images/m2.jpeg",
+    img: "/images/m1.jpeg",
   },
 ];
 
@@ -98,7 +98,7 @@ export default function Community() {
                     {service.desc}
                   </p>
                   <button className="bg-[#fea100] text-[#0a2067] px-4 py-2 rounded font-semibold w-max mt-2">
-                    Explore
+                    Read More
                   </button>
                 </div>
               </div>
