@@ -52,7 +52,7 @@ export default function Community() {
   if (!hasMounted) return null; // Prevent hydration mismatch
 
   return (
-    <section id="recent" className="relative p-6 bg-white mt-10   ">
+    <section id="recent" className="relative p-6 bg-white   ">
       <div className="w-full px-6 md:px-18">
         <motion.div
           initial={{ opacity: 0, y: 20 }}

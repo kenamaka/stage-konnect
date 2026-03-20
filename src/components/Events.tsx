@@ -58,7 +58,7 @@ export default function Events() {
   if (!hasMounted) return null;
 
   return (
-    <section id="blog-events" className="relative p-6 bg-[#f8fafc] mt-10">
+    <section id="blog-events" className="relative p-6 bg-[#f8fafc] ">
       {/* Header */}
       <div className="w-full px-6 md:px-18">
         <motion.div
