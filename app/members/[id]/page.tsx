@@ -55,7 +55,7 @@ const Page = async ({ params }: PageProps) => {
     .from("members")
     .select("*")
     .eq("id", id)
-    .single();
+    // .single();
 
   if (error || !user) {
     return (
