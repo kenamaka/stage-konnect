@@ -1,21 +1,36 @@
-import AboutSection from "@/src/components/About";
-import Hero from "@/src/components/Hero";
-import Footer from "@/src/components/Footer";
 import Nav from "@/src/components/Nav";
-import Contact from "@/src/components/Contact";
+import Hero from "@/src/components/Hero";
+import AboutSection from "@/src/components/About";
 import Community from "@/src/components/Community";
 import Events from "@/src/components/Events";
+import Contact from "@/src/components/Contact";
+import Footer from "@/src/components/Footer";
+import { supabase } from "@/lib/supabase";
 
-export default function Home() {
+export default async function Home() {
+  // Fetch members from Supabase
+  let members = [];
+  try {
+    const { data, error } = await supabase
+      .from("members")
+      .select("*")
+      .order("created_at", { ascending: false });
+
+    if (error) throw error;
+    if (data) members = data;
+  } catch (err) {
+    console.error("Error fetching members:", err);
+  }
+
   return (
-    <div className="overflow-x-hidden">
+    <div className="overflow-x-hidden bg-white">
       <Nav />
       <Hero />
       <AboutSection />
-      <Community />
-      <Events/>
+      <Community members={members} />
+      <Events />
       <Contact />
-      <Footer/>
+      <Footer />
     </div>
   );
 }
