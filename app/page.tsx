@@ -6,6 +6,7 @@ import Events from "@/src/components/Events";
 import Contact from "@/src/components/Contact";
 import Footer from "@/src/components/Footer";
 import { supabase } from "@/lib/supabase";
+import Visionier from "@/src/components/Visionier";
 
 export default async function Home() {
   // Fetch members from Supabase
@@ -27,7 +28,8 @@ export default async function Home() {
       <Nav />
       <Hero />
       <AboutSection />
-      <Community members={members} />
+      <Visionier />
+      <Community />
       <Events />
       <Contact />
       <Footer />
