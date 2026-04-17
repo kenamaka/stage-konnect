@@ -83,7 +83,7 @@ export default function Community({ members }: CommunityProps) {
                   {member.bio}
                 </p>
                 <Link href={`/members/${member.id}`}>
-                  <button className="bg-[#fea100] text-[#0a2067] px-4 py-2 rounded font-semibold w-max mt-2">
+                  <button className="bg-[#fea100] cursor-pointer text-[#0a2067] px-4 py-2 rounded font-semibold w-max mt-2">
                     View Profile
                   </button>
                 </Link>

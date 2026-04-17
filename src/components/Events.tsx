@@ -2,15 +2,21 @@
 
 import { useRef, useEffect, useState } from "react";
 import { motion } from "framer-motion";
+import { AuthError } from "@supabase/supabase-js";
+import { timeStamp } from "console";
 
 const posts = [
   {
     title: "Empowering Local Entrepreneurs in Abuja",
+    about:"Our recent workshop trained over 150 young entrepreneurs with practical business and digital skills.",
     desc: "Our recent workshop trained over 150 young entrepreneurs with practical business and digital skills.",
     img: "/images/e1.jpeg",
     date: "Feb 12, 2026",
     category: "Event",
+    author: "daniel-adewale",
+    timeStamp: "2026-02-12T10:00:00Z",
     location: "Abuja, Nigeria",
+
   },
   {
     title: "Back-to-School Outreach نجاح",
