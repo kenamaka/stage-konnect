@@ -29,7 +29,7 @@ export default async function Home() {
       <Hero />
       <AboutSection />
       <Visionier />
-      <Community />
+      <Community members={members} />
       <Events />
       <Contact />
       <Footer />
