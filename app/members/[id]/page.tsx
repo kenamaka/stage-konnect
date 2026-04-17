@@ -4,11 +4,11 @@ import Footer from "@/src/components/Footer";
 import { supabase } from "@/lib/supabase";
 
 interface PageProps {
-  params: { id: string };
+  params: Promise<{ id: string }>;
 }
 
 const Page = async ({ params }: PageProps) => {
-  const { id } = params;
+  const { id } = await params; // ✅ FIX
 
   if (!id) {
     return <div>No userid param found</div>;
