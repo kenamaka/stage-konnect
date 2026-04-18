@@ -153,7 +153,7 @@ export default function CreatePost() {
         {/* CATEGORY */}
         <select
           name="category"
-          className="w-full border p-3 rounded"
+          className="w-full border p-3 rounded text-gray-700"
           onChange={handleChange}
         >
           <option value="Event">Event</option>
@@ -164,7 +164,7 @@ export default function CreatePost() {
         {/* AUTHOR */}
         <select
           name="author"
-          className="w-full border p-3 rounded"
+          className="w-full border p-3 rounded text-gray-700"
           onChange={handleChange}
           required
         >
@@ -180,7 +180,7 @@ export default function CreatePost() {
         <input
           name="location"
           placeholder="Location"
-          className="w-full border p-3 rounded"
+          className="w-full border p-3 rounded text-gray-700"
           onChange={handleChange}
         />
 
@@ -188,7 +188,7 @@ export default function CreatePost() {
         <input
           type="date"
           name="date"
-          className="w-full border p-3 rounded"
+          className="w-full border p-3 rounded text-gray-700"
           onChange={handleChange}
         />
 
