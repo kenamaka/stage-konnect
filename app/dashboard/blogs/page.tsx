@@ -30,10 +30,10 @@ export default function BlogsPage() {
 
 return (
   <div>
-    <h1 className="text-2xl font-bold mb-4">Activities</h1>
+    <h1 className="text-2xl font-bold mb-4 text-[#02025f]">Posts</h1>
 
     {/* 🖥 DESKTOP TABLE */}
-    <div className="hidden md:block overflow-x-auto bg-white rounded shadow">
+    <div className="hidden md:block overflow-x-auto bg-white rounded shadow text-gray-700">
       <table className="w-full text-sm">
         <thead className="bg-gray-100">
           <tr>
@@ -66,9 +66,7 @@ return (
                 >
                   Delete
                 </button>
-                <Link href={`/activity/${b.id}`} className="text-green-600">
-                  View
-                </Link>
+               
               </td>
             </tr>
           ))}

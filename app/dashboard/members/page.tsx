@@ -26,9 +26,9 @@ export default function MembersPage() {
 
   return (
     <div>
-      <h1 className="text-2xl font-bold mb-4">Members</h1>
+      <h1 className="text-2xl font-bold mb-4 text-[#02025f]">Members</h1>
 
-      <div className="overflow-x-auto bg-white rounded shadow">
+      <div className="overflow-x-auto bg-white rounded shadow text-gray-700">
         <table className="w-full text-sm">
           <thead className="bg-gray-100">
             <tr>
@@ -76,6 +76,7 @@ export default function MembersPage() {
             ))}
           </tbody>
         </table>
+
       </div>
     </div>
   );

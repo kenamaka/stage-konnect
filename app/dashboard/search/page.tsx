@@ -52,14 +52,14 @@ export default function SearchPage() {
       {/* 🧑 MEMBERS */}
       {members.length > 0 && (
         <div className="mb-6">
-          <h2 className="font-bold mb-2">Members</h2>
+          <h2 className="font-bold mb-2 text-[#02025f]">Members</h2>
 
           {/* DESKTOP */}
           <div className="hidden md:block bg-white rounded shadow">
             <table className="w-full text-sm">
               <tbody>
                 {members.map((m) => (
-                  <tr key={m.id} className="border-b">
+                  <tr key={m.id} className="border-b text-gray-700">
                     <td className="p-3">{m.name}</td>
                     <td className="p-3">{m.role}</td>
                     <td className="p-3 text-right">
@@ -80,7 +80,7 @@ export default function SearchPage() {
           <div className="md:hidden space-y-3">
             {members.map((m) => (
               <div key={m.id} className="bg-white p-3 rounded shadow">
-                <p className="font-medium">{m.name}</p>
+                <p className="font-medium text-gray-800">{m.name}</p>
                 <p className="text-sm text-gray-600">{m.role}</p>
                 <Link
                   href={`/dashboard/members/edit/${m.id}`}
@@ -99,7 +99,6 @@ export default function SearchPage() {
         <div>
           <h2 className="font-bold mb-2 text-[#02025f]">Posts</h2>
 
-          {/* DESKTOP /}
           <div className="hidden md:block bg-white rounded shadow">
             <table className="w-full text-sm">
               <tbody>
@@ -110,9 +109,9 @@ export default function SearchPage() {
                     <td className="p-3  text-right">
                       <Link
                         href={`/dashboard/blogs/edit/${b.id}`}
-                        className="text-green-500 hover:underline"
+                        className="text-blue-500 hover:underline"
                       >
-                        View
+                        Edit
                       </Link>
                     </td>
                   </tr>
@@ -121,12 +120,11 @@ export default function SearchPage() {
             </table>
           </div>
 
-          {/* MOBILE */}
           <div className="md:hidden space-y-3">
             {blogs.map((b) => (
               <div key={b.id} className="bg-white p-3 rounded shadow">
-                <p className="font-medium">{b.title}</p>
-                <p className="text-sm text-gray-600">{b.category}</p>
+                <p className="font-medium text-gray-800">{b.title}</p>
+                <p className="text-sm text-gray-700">{b.category}</p>
                 <Link
                   href={`/dashboard/blogs/edit/${b.id}`}
                   className="text-blue-500 text-sm mt-2 inline-block"
