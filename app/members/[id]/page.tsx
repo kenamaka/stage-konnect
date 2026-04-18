@@ -1,6 +1,6 @@
 import Members from "@/src/components/Members";
-import Nav from "@/src/components/Nav";
-import Footer from "@/src/components/Footer";
+import Nav from "@/src/components/home/Nav";
+import Footer from "@/src/components/home/Footer";
 import { supabase } from "@/lib/supabase";
 
 interface PageProps {

@@ -1,7 +1,7 @@
 import React from 'react'
-import Nav from '@/src/components/Nav'
-import Events from '@/src/components/Events'
-import Footer from '@/src/components/Footer'
+import Nav from "@/src/components/home/Nav";
+import Events from "@/src/components/home/Events";
+import Footer from "@/src/components/home/Footer";
 import { supabase } from "@/lib/supabase";
 
 

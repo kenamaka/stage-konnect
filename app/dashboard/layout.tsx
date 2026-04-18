@@ -3,7 +3,7 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { FiHome, FiUsers, FiFileText, FiPlusCircle } from "react-icons/fi";
-
+import SearchBar from "@/src/components/SearchBar";
 export default function DashboardLayout({
   children,
 }: {
@@ -77,10 +77,14 @@ export default function DashboardLayout({
       {/* 📄 MAIN AREA */}
       <div className="flex-1 flex flex-col">
         {/* HEADER */}
-        <header className="bg-white shadow-sm px-4 md:px-6 py-3 flex items-center justify-between sticky top-0 z-40">
+        <header className="bg-white shadow-sm px-4 md:px-6 py-3 flex items-center gap-4 justify-between sticky top-0 z-40">
+          {/* <header className="bg-white shadow-sm px-4 md:px-6 py-3 flex items-center justify-between sticky top-0 z-40"> */}
           <h1 className="text-lg md:text-xl font-semibold text-[#02025f]">
             Welcome, Ayo 👋
           </h1>
+          <div className="hidden md:block flex-1 max-w-md">
+  <SearchBar />
+</div>
 
           <img
             src="/images/m1.jpeg"
@@ -114,7 +118,6 @@ export default function DashboardLayout({
             </Link>
           );
         })}
-
       </nav>
     </div>
   );

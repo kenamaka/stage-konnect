@@ -1,12 +1,12 @@
-import Nav from "@/src/components/Nav";
-import Hero from "@/src/components/Hero";
-import AboutSection from "@/src/components/About";
-import Community from "@/src/components/Community";
-import Events from "@/src/components/Events";
-import Contact from "@/src/components/Contact";
-import Footer from "@/src/components/Footer";
+import Nav from "@/src/components/home/Nav";
+import Hero from "@/src/components/home/Hero";
+import AboutSection from "@/src/components/home/About";
+import Community from "@/src/components/home/Community";
+import Events from "@/src/components/home/Events";
+import Contact from "@/src/components/home/Contact";
+import Footer from "@/src/components/home/Footer";
 import { supabase } from "@/lib/supabase";
-import Visionier from "@/src/components/Visionier";
+import Visionier from "@/src/components/home/Visionier";
 
 export default async function Home() {
   // Fetch members from Supabase
@@ -17,21 +17,21 @@ export default async function Home() {
   // for the community founder
   let user = [];
 
-    try {
-      const { data, error } = await supabase
-        .from("members")
-        .select("*")
-        .eq("role", "founder") // 👈 filter here
-        .order("created_at", { ascending: false });
-  
-      if (error) throw error;
-      if (data) user = data;
-    } catch (err) {
-      console.error("Error fetching posts:", err);
-    }
-  
-    console.log("FOUNDER DATA:", user)
-  
+  try {
+    const { data, error } = await supabase
+      .from("members")
+      .select("*")
+      .eq("role", "founder") // 👈 filter here
+      .order("created_at", { ascending: false });
+
+    if (error) throw error;
+    if (data) user = data;
+  } catch (err) {
+    console.error("Error fetching posts:", err);
+  }
+
+  console.log("FOUNDER DATA:", user);
+
   try {
     const { data, error } = await supabase
       .from("blogs")
