@@ -146,7 +146,7 @@ export default function CreatePost() {
         <textarea
           name="about"
           placeholder="Full Content"
-          className="w-full border p-3 rounded"
+          className="w-full border p-3 rounded text-gray-700"
           onChange={handleChange}
         />
 
