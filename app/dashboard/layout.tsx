@@ -4,6 +4,7 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { FiHome, FiUsers, FiFileText, FiPlusCircle } from "react-icons/fi";
 import SearchBar from "@/src/components/SearchBar";
+
 export default function DashboardLayout({
   children,
 }: {
@@ -12,20 +13,32 @@ export default function DashboardLayout({
   const pathname = usePathname();
 
   const navItems = [
-    { name: "Dashboard", href: "/dashboard", icon: FiHome },
+    { name: "Dashboard", href: "/dashboard", exact: true, icon: FiHome },
     { name: "Members", href: "/dashboard/members", icon: FiUsers },
     { name: "Posts", href: "/dashboard/blogs", icon: FiFileText },
-    { name: "Create Users", href: "/dashboard/members/create", icon: FiPlusCircle },
-    {name: "Create Post", href: "/dashboard/blogs/create", icon: FiPlusCircle}
+    {
+      name: "Create Users",
+      href: "/dashboard/members/create",
+      exact: true,
+      icon: FiPlusCircle,
+    },
+    {
+      name: "Create Post",
+      href: "/dashboard/blogs/create",
+      exact: true,
+      icon: FiPlusCircle,
+    },
   ];
 
-  const isActive = (href: string) => pathname.startsWith(href);
+  const isActive = (item: any) => {
+    if (item.exact) return pathname === item.href;
+    return pathname === item.href || pathname.startsWith(item.href + "/");
+  };
 
   return (
     <div className="min-h-screen flex bg-gray-100">
-      {/* 🖥 SIDEBAR (desktop only) */}
+      {/* 🖥 SIDEBAR */}
       <aside className="hidden md:flex flex-col justify-between w-64 bg-white shadow-md p-4">
-        {/* TOP */}
         <div>
           {/* LOGO */}
           <div className="w-20 h-14 mb-6 flex items-center">
@@ -40,7 +53,7 @@ export default function DashboardLayout({
           <nav className="space-y-2">
             {navItems.map((item) => {
               const Icon = item.icon;
-              const active = isActive(item.href);
+              const active = isActive(item);
 
               return (
                 <Link
@@ -77,14 +90,14 @@ export default function DashboardLayout({
       {/* 📄 MAIN AREA */}
       <div className="flex-1 flex flex-col">
         {/* HEADER */}
-        <header className="bg-white shadow-sm px-4 md:px-6 py-3 flex items-center gap-4 justify-between sticky top-0 z-40">
-          {/* <header className="bg-white shadow-sm px-4 md:px-6 py-3 flex items-center justify-between sticky top-0 z-40"> */}
+        <header className="bg-white px-4 md:px-6 py-3 flex items-center gap-4 justify-between sticky top-0 z-40">
           <h1 className="text-lg md:text-xl font-semibold text-[#02025f]">
-            Welcome, Ayo 👋
+            Welcome 👋
           </h1>
+
           <div className="hidden md:block flex-1 max-w-md">
-  <SearchBar />
-</div>
+            <SearchBar />
+          </div>
 
           <img
             src="/images/m1.jpeg"
@@ -93,17 +106,22 @@ export default function DashboardLayout({
           />
         </header>
 
+        {/* MOBILE SEARCH */}
+        <div className="md:hidden px-4 py-2 bg-white border-b sticky top-[56px] z-40">
+          <SearchBar />
+        </div>
+
         {/* CONTENT */}
         <main className="flex-1 p-4 md:p-6 overflow-y-auto pb-24 md:pb-6">
           {children}
         </main>
       </div>
 
-      {/* 📱 MOBILE BOTTOM NAV */}
+      {/* 📱 MOBILE NAV */}
       <nav className="fixed bottom-0 left-0 right-0 bg-white border-t shadow-md flex justify-around py-2 md:hidden z-50">
         {navItems.map((item) => {
           const Icon = item.icon;
-          const active = isActive(item.href);
+          const active = isActive(item);
 
           return (
             <Link
