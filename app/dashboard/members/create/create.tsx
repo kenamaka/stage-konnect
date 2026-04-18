@@ -1,9 +1,3 @@
-import React from 'react'
-
-const create = () => {
-  return (
-    <div>create</div>
-  )
+export default function Page() {
+  return <div>Create</div>;
 }
-
-export default create
