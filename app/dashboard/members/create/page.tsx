@@ -1,0 +1,220 @@
+"use client";
+
+import { useState } from "react";
+import { supabase } from "@/lib/supabase";
+import { useRouter } from "next/navigation";
+
+export default function CreateMember() {
+  const router = useRouter();
+
+  const [form, setForm] = useState({
+    name: "",
+    title: "",
+    bio: "",
+    about: "",
+    role: "user",
+  });
+
+  const [images, setImages] = useState({
+    profile: null as File | null,
+    cover: null as File | null,
+    about: null as File | null,
+  });
+
+  const [preview, setPreview] = useState({
+    profile: "",
+    cover: "",
+    about: "",
+  });
+
+  const [loading, setLoading] = useState(false);
+
+  // TEXT INPUT
+  const handleChange = (
+    e: React.ChangeEvent<
+      HTMLInputElement | HTMLTextAreaElement | HTMLSelectElement
+    >,
+  ) => {
+    setForm({ ...form, [e.target.name]: e.target.value });
+  };
+
+  // IMAGE HANDLER
+  const handleImage = (
+    e: React.ChangeEvent<HTMLInputElement>,
+    type: "profile" | "cover" | "about",
+  ) => {
+    const file = e.target.files?.[0];
+    if (!file) return;
+
+    setImages((prev) => ({ ...prev, [type]: file }));
+    setPreview((prev) => ({
+      ...prev,
+      [type]: URL.createObjectURL(file),
+    }));
+  };
+
+  // UPLOAD FUNCTION
+  const uploadImage = async (file: File) => {
+    const fileName = `member-${Date.now()}-${file.name}`;
+
+    const { error } = await supabase.storage
+      .from("members-images")
+      .upload(fileName, file);
+
+    if (error) throw error;
+
+    const { data } = supabase.storage
+      .from("members-images")
+      .getPublicUrl(fileName);
+
+    return data.publicUrl;
+  };
+
+  // SUBMIT
+  const handleSubmit = async (e: React.FormEvent) => {
+    e.preventDefault();
+
+    try {
+      setLoading(true);
+
+      let profileUrl = "";
+      let coverUrl = "";
+      let aboutUrl = "";
+
+      if (images.profile) {
+        profileUrl = await uploadImage(images.profile);
+      }
+
+      if (images.cover) {
+        coverUrl = await uploadImage(images.cover);
+      }
+
+      if (images.about) {
+        aboutUrl = await uploadImage(images.about);
+      }
+
+      const slug = form.name.toLowerCase().replace(/\s+/g, "-");
+
+      const { error } = await supabase.from("members").insert([
+        {
+          id: slug,
+          name: form.name,
+          title: form.title,
+          bio: form.bio,
+          about: form.about,
+          role: form.role,
+          profile_img: profileUrl,
+          cover_img: coverUrl,
+          about_img: aboutUrl,
+        },
+      ]);
+
+      if (error) throw error;
+
+      alert("Member created successfully 🎉");
+
+      router.push("/dashboard/members");
+    } catch (err: any) {
+      console.error(err.message);
+      alert("Error creating member");
+    } finally {
+      setLoading(false);
+    }
+  };
+
+  return (
+    <div className="max-w-3xl mx-auto bg-white p-6 rounded-xl shadow">
+      <h2 className="text-2xl font-bold mb-6 text-[#02025f]">Create Member</h2>
+
+      <form onSubmit={handleSubmit} className="space-y-5">
+        {/* NAME */}
+        <input
+          name="name"
+          placeholder="Full Name"
+          className="w-full border p-3 rounded"
+          onChange={handleChange}
+          required
+        />
+
+        {/* TITLE */}
+        <input
+          name="title"
+          placeholder="Title"
+          className="w-full border p-3 rounded"
+          onChange={handleChange}
+        />
+
+        {/* BIO */}
+        <textarea
+          name="bio"
+          placeholder="Short Bio"
+          className="w-full border p-3 rounded"
+          onChange={handleChange}
+        />
+
+        {/* ABOUT */}
+        <textarea
+          name="about"
+          placeholder="About Member"
+          className="w-full border p-3 rounded"
+          onChange={handleChange}
+        />
+
+        {/* ROLE */}
+        <select
+          name="role"
+          className="w-full border p-3 rounded"
+          onChange={handleChange}
+        >
+          <option value="user">User</option>
+          <option value="admin">Admin</option>
+        </select>
+
+        {/* PROFILE IMAGE */}
+        <div>
+          <label className="block font-medium mb-2">Profile Image</label>
+          <input type="file" onChange={(e) => handleImage(e, "profile")} />
+          {preview.profile && (
+            <img
+              src={preview.profile}
+              className="mt-3 w-24 h-24 rounded-full object-cover"
+            />
+          )}
+        </div>
+
+        {/* COVER IMAGE */}
+        <div>
+          <label className="block font-medium mb-2">Cover Image</label>
+          <input type="file" onChange={(e) => handleImage(e, "cover")} />
+          {preview.cover && (
+            <img
+              src={preview.cover}
+              className="mt-3 w-full h-32 object-cover rounded-lg"
+            />
+          )}
+        </div>
+
+        {/* ABOUT IMAGE */}
+        <div>
+          <label className="block font-medium mb-2">About Image</label>
+          <input type="file" onChange={(e) => handleImage(e, "about")} />
+          {preview.about && (
+            <img
+              src={preview.about}
+              className="mt-3 w-full h-32 object-cover rounded-lg"
+            />
+          )}
+        </div>
+
+        {/* SUBMIT */}
+        <button
+          type="submit"
+          disabled={loading}
+          className="bg-[#02025f] text-white px-6 py-3 rounded hover:bg-[#03038a] transition"
+        >
+          {loading ? "Creating..." : "Create Member"}
+        </button>
+      </form>
+    </div>
+  );
+}

@@ -14,7 +14,9 @@ export default function DashboardLayout({
   const navItems = [
     { name: "Dashboard", href: "/dashboard", icon: FiHome },
     { name: "Members", href: "/dashboard/members", icon: FiUsers },
-    { name: "Activities", href: "/dashboard/blogs", icon: FiFileText },
+    { name: "Posts", href: "/dashboard/blogs", icon: FiFileText },
+    { name: "Create Users", href: "/dashboard/members/create", icon: FiPlusCircle },
+    {name: "Create Post", href: "/dashboard/blogs/create", icon: FiPlusCircle}
   ];
 
   const isActive = (href: string) => pathname.startsWith(href);
@@ -113,14 +115,6 @@ export default function DashboardLayout({
           );
         })}
 
-        {/* CREATE BUTTON */}
-        <Link
-          href="/dashboard/blogs/create"
-          className="flex flex-col items-center text-xs text-[#02025f]"
-        >
-          <FiPlusCircle size={22} />
-          Create
-        </Link>
       </nav>
     </div>
   );
