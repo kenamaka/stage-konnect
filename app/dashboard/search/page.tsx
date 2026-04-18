@@ -99,7 +99,7 @@ export default function SearchPage() {
         <div>
           <h2 className="font-bold mb-2 text-[#02025f]">Posts</h2>
 
-          {/* DESKTOP */}
+          {/* DESKTOP /}
           <div className="hidden md:block bg-white rounded shadow">
             <table className="w-full text-sm">
               <tbody>
