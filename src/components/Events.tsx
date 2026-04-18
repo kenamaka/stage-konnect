@@ -5,46 +5,26 @@ import { motion } from "framer-motion";
 import { AuthError } from "@supabase/supabase-js";
 import { timeStamp } from "console";
 
-const posts = [
-  {
-    title: "Empowering Local Entrepreneurs in Abuja",
-    about:"Our recent workshop trained over 150 young entrepreneurs with practical business and digital skills.",
-    desc: "Our recent workshop trained over 150 young entrepreneurs with practical business and digital skills.",
-    img: "/images/e1.jpeg",
-    date: "Feb 12, 2026",
-    category: "Event",
-    author: "daniel-adewale",
-    timeStamp: "2026-02-12T10:00:00Z",
-    location: "Abuja, Nigeria",
 
-  },
-  {
-    title: "Back-to-School Outreach نجاح",
-    desc: "We distributed school supplies and scholarships to underserved children across rural communities.",
-    img: "/images/e2.jpeg",
-    date: "Jan 28, 2026",
-    category: "Blog",
-    location: "Kaduna, Nigeria",
-  },
-  {
-    title: "Women Rise Bootcamp 2026",
-    desc: "A 3-day intensive leadership and business training program empowering women-led startups.",
-    img: "/images/e3.jpeg",
-    date: "Mar 5, 2026",
-    category: "Event",
-    location: "Lagos, Nigeria",
-  },
-  {
-    title: "Clean Water Initiative Launch",
-    desc: "Installation of solar-powered boreholes improving access to clean water in remote villages.",
-    img: "/images/e4.jpeg",
-    date: "Dec 18, 2025",
-    category: "Project",
-    location: "Kano, Nigeria",
-  },
-];
+type Posts = {
+  id: number;
+  title: string;
+  desc: string;
+  about: string;
+  img: string;
+  date: string;
+  category: string;
+  author: string;
+  timeStamp: string;
+  location: string;
+};
 
-export default function Events() {
+interface CommunityProps {
+  posts: Posts[];
+}
+
+
+export default function Events({ posts }: CommunityProps) {
   const scrollRef = useRef<HTMLDivElement>(null);
   const [hasMounted, setHasMounted] = useState(false);
 

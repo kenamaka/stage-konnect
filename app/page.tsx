@@ -11,6 +11,21 @@ import Visionier from "@/src/components/Visionier";
 export default async function Home() {
   // Fetch members from Supabase
   let members = [];
+
+  let posts = [];
+
+  try {
+    const { data, error } = await supabase
+      .from("blogs")
+      .select("*")
+      .order("created_at", { ascending: false });
+
+    if (error) throw error;
+    if (data) posts = data;
+  } catch (err) {
+    console.error("Error fetching posts:", err);
+  }
+
   try {
     const { data, error } = await supabase
       .from("members")
@@ -30,7 +45,7 @@ export default async function Home() {
       <AboutSection />
       <Visionier />
       <Community members={members} />
-      <Events />
+      <Events posts={posts} />
       <Contact />
       <Footer />
     </div>
