@@ -14,6 +14,24 @@ export default async function Home() {
 
   let posts = [];
 
+  // for the community founder
+  let user = [];
+
+    try {
+      const { data, error } = await supabase
+        .from("members")
+        .select("*")
+        .eq("role", "founder") // 👈 filter here
+        .order("created_at", { ascending: false });
+  
+      if (error) throw error;
+      if (data) user = data;
+    } catch (err) {
+      console.error("Error fetching posts:", err);
+    }
+  
+    console.log("FOUNDER DATA:", user)
+  
   try {
     const { data, error } = await supabase
       .from("blogs")
@@ -43,7 +61,7 @@ export default async function Home() {
       <Nav />
       <Hero />
       <AboutSection />
-      <Visionier />
+      <Visionier user={user} />
       <Community members={members} />
       <Events posts={posts} />
       <Contact />
