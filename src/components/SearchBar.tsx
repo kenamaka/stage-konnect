@@ -24,7 +24,7 @@ export default function SearchBar() {
       placeholder="Search members or posts..."
       value={query}
       onChange={(e) => handleSearch(e.target.value)}
-      className="w-full px-4 py-2 text-gray-700 border rounded-lg focus:outline-none focus:ring-2 focus:ring-[#02025f]"
+      className="w-full px-4 py-2 text-gray-700 border rounded-lg -z-10 focus:outline-none focus:ring-2 focus:ring-[#02025f]"
     />
   );
 }
