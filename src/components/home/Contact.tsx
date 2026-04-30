@@ -22,7 +22,7 @@ export default function ContactSection() {
   return (
     <section
       id="contact"
-      className="relative w-full bg-white py-20 px-6 lg:px-16 pb-6"
+      className="relative w-full bg-white py-20 px-6 lg:px-16 pb-6 pt-14"
     >
       <div className="max-w-6xl mx-auto grid md:grid-cols-2 gap-12 items-start">
         {/* Left: Info */}

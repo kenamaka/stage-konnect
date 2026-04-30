@@ -120,7 +120,7 @@ export default function LoginPage() {
             <button
               type="submit"
               disabled={loading}
-              className="w-full py-3 rounded-xl bg-indigo-600 hover:bg-indigo-700 transition text-white font-medium shadow-md"
+              className="w-full py-3 rounded-xl bg-[#02025f] hover:bg-[#030389] transition text-white font-medium shadow-md"
             >
               {loading ? "Sending link..." : "Send login link"}
             </button>
