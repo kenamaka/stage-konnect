@@ -111,9 +111,9 @@ export default function CreatePost() {
       alert("Post created successfully 🎉");
       router.push("/dashboard/blogs");
     } catch (err: any) {
-      console.error(err.message);
-      alert("Error creating post");
-    } finally {
+      console.error("FULL ERROR:", err);
+      alert(err.message);
+    }  finally {
       setLoading(false);
     }
   };
