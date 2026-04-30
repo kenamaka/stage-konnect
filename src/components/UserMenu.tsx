@@ -41,7 +41,7 @@ export default function UserMenu() {
 
       {/* DROPDOWN */}
       {open && (
-        <div className="absolute right-0 mt-2 w-44 bg-white border border-gray-200 rounded-xl shadow-lg py-2 z-50">
+        <div className="absolute  right-0 mt-2 w-44 bg-white border border-gray-200 rounded-xl shadow-lg py-2 z-100">
           <button
             onClick={handleLogout}
             className="w-full flex items-center cursor-pointer gap-2 px-4 py-2 text-sm text-gray-700 hover:bg-gray-100 transition"
