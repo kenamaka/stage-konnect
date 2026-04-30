@@ -81,7 +81,7 @@ export default function LoginPage() {
         <div className="text-center mb-8">
     
     
-                  <h1 className="text-2xl font-semibold text-gray-900">Admin Access</h1>
+                  <h1 className="text-2xl font-semibold text-gray-900">Admin Login</h1>
 
           <p className="text-gray-500 text-sm mt-2">
             {sent

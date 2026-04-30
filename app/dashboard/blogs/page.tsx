@@ -3,9 +3,13 @@
 import { useEffect, useState } from "react";
 import { supabase } from "@/lib/supabase";
 import Link from "next/link";
+import DeleteModal from "@/src/components/DeletePopup";
 
 export default function BlogsPage() {
   const [blogs, setBlogs] = useState<any[]>([]);
+  const [selectedId, setSelectedId] = useState<string | null>(null);
+    const [showModal, setShowModal] = useState(false);
+    
 
   useEffect(() => {
     fetchBlogs();
@@ -19,15 +23,16 @@ export default function BlogsPage() {
 
     setBlogs(data || []);
   };
+ const confirmDelete = async () => {
+   if (!selectedId) return;
 
-  const deleteBlog = async (id: string) => {
-    const confirm = window.confirm("Delete this activity?");
-    if (!confirm) return;
+   await supabase.from("blogs").delete().eq("id", selectedId);
 
-    await supabase.from("blogs").delete().eq("id", id);
-    fetchBlogs();
-  };
-
+   setShowModal(false);
+   setSelectedId(null);
+   fetchBlogs();
+ };
+  
 return (
   <div>
     <h1 className="text-2xl font-bold mb-4 text-[#02025f]">Posts</h1>
@@ -61,12 +66,14 @@ return (
                   Edit
                 </Link>
                 <button
-                  onClick={() => deleteBlog(b.id)}
+                  onClick={() => {
+                    setSelectedId(b.id);
+                    setShowModal(true);
+                  }}
                   className="text-red-500"
                 >
                   Delete
                 </button>
-               
               </td>
             </tr>
           ))}
@@ -100,19 +107,26 @@ return (
               Edit
             </Link>
 
-            <button onClick={() => deleteBlog(b.id)} className="text-red-500">
+            <button
+              onClick={() => {
+                setSelectedId(b.id);
+                setShowModal(true);
+              }}
+              className="text-red-500"
+            >
               Delete
             </button>
-
-            <Link href={`/activity/${b.id}`} className="text-green-600">
-              View
-            </Link>
           </div>
         </div>
       ))}
     </div>
+     <DeleteModal
+              isOpen={showModal}
+              onClose={() => setShowModal(false)}
+              onConfirm={confirmDelete}
+            />
   </div>
-  )
+);
 }
 
 
