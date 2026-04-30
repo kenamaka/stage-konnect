@@ -115,8 +115,8 @@ export default function CreateMember() {
 
       router.push("/dashboard/members");
     } catch (err: any) {
-      console.error(err.message);
-      alert("Error creating member");
+      console.error("FULL ERROR:", err);
+      alert(err.message);
     } finally {
       setLoading(false);
     }
