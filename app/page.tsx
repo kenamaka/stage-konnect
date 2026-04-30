@@ -28,9 +28,9 @@ export default function RootPage() {
 
   return (
     <div className="fixed inset-0 bg-[#02025f] flex items-center justify-center">
-      <div className="flex flex-col items-center gap-6">
+      <div className="flex flex-col items-center gap-24">
         {/* LOGO */}
-        <div className="w-20 h-20 relative">
+        <div className="w-30 h-30 relative">
           <Image
             src="/images/logo.png"
             alt="Logo"
@@ -41,7 +41,7 @@ export default function RootPage() {
         </div>
 
         {/* SPINNER */}
-        <div className="w-10 pt-16 h-10 border-4 border-white/30 border-t-white rounded-full animate-spin"></div>
+        <div className="w-10 h-10 border-4 border-white/30 border-t-white rounded-full animate-spin"></div>
       </div>
     </div>
   );
