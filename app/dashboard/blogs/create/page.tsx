@@ -212,7 +212,7 @@ export default function CreatePost() {
         <button
           type="submit"
           disabled={loading}
-          className="bg-[#02025f] text-white px-6 py-3 rounded hover:bg-[#03038a]"
+          className="bg-[#02025f] text-white px-6 py-3 cursor-ponter rounded hover:bg-[#03038a]"
         >
           {loading ? "Creating..." : "Create Post"}
         </button>

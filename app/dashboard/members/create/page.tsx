@@ -64,7 +64,7 @@ export default function CreateMember() {
     if (error) throw error;
 
     const { data } = supabase.storage
-      .from("members-store-bucket")
+      .from("members-images")
       .getPublicUrl(fileName);
 
     return data.publicUrl;
@@ -210,7 +210,7 @@ export default function CreateMember() {
         <button
           type="submit"
           disabled={loading}
-          className="bg-[#02025f] text-white px-6 py-3 rounded hover:bg-[#03038a] transition"
+          className="bg-[#02025f] text-white px-6 py-3 cursor-pointer rounded hover:bg-[#03038a] transition"
         >
           {loading ? "Creating..." : "Create Member"}
         </button>
