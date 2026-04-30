@@ -4,7 +4,7 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { FiHome, FiUsers, FiFileText, FiPlusCircle } from "react-icons/fi";
 import SearchBar from "@/src/components/SearchBar";
-
+import UserMenu from "@/src/components/UserMenu";
 export default function DashboardLayout({
   children,
 }: {
@@ -99,11 +99,9 @@ export default function DashboardLayout({
             <SearchBar />
           </div>
 
-          <img
-            src="/images/m1.jpeg"
-            alt="admin"
-            className="w-9 h-9 rounded-full object-cover"
-          />
+          {/* USER MENU */}
+
+          <UserMenu />
         </header>
 
         {/* MOBILE SEARCH */}
