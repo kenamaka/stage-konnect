@@ -113,7 +113,7 @@ return (
                 setSelectedId(b.id);
                 setShowModal(true);
               }}
-              className="text-red-500"
+              className="text-red-500 cursor-pointer"
             >
               Delete
             </button>
