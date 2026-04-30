@@ -78,7 +78,7 @@ return (
     <div className="md:hidden space-y-4">
       {blogs.map((b) => (
         <div key={b.id} className="bg-white p-4 rounded-lg shadow">
-          <h2 className="font-semibold text-lg">{b.title}</h2>
+          <h2 className="font-semibold text-lg text-gray-800">{b.title}</h2>
 
           <div className="text-sm text-gray-600 mt-1 space-y-1">
             <p>
