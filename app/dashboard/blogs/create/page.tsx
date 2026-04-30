@@ -4,15 +4,15 @@ import { useEffect, useState } from "react";
 import { supabase } from "@/lib/supabase";
 import { useRouter } from "next/navigation";
 
-type Member = {
+type Blog = {
   id: string;
-  name: string;
+  title: string;
 };
 
 export default function CreatePost() {
   const router = useRouter();
 
-  const [members, setMembers] = useState<Member[]>([]);
+  const [members, setBlogs] = useState<Blog[]>([]);
   const [loading, setLoading] = useState(false);
 
   const [form, setForm] = useState({
@@ -30,12 +30,12 @@ export default function CreatePost() {
 
   // ✅ FETCH MEMBERS FOR AUTHOR SELECT
   useEffect(() => {
-    fetchMembers();
+    fetchBlogs();
   }, []);
 
-  const fetchMembers = async () => {
-    const { data } = await supabase.from("members").select("id, name");
-    setMembers(data || []);
+  const fetchBlogs = async () => {
+    const { data } = await supabase.from("blogs").select("id, title");
+    setBlogs(data || []);
   };
 
   // INPUT HANDLER
@@ -169,9 +169,9 @@ export default function CreatePost() {
           required
         >
           <option value="">Select Author</option>
-          {members.map((m) => (
-            <option key={m.id} value={m.id}>
-              {m.name}
+          {members.map((b) => (
+            <option key={b.id} value={b.id}>
+              {b.title}
             </option>
           ))}
         </select>
