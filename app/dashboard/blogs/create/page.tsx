@@ -91,7 +91,7 @@ export default function CreatePost() {
         imageUrls = await uploadImages();
       }
 
-      const { error } = await supabase.from("blog").insert([
+      const { error } = await supabase.from("blogs").insert([
         {
           title: form.title,
           desc: form.desc,
@@ -220,7 +220,7 @@ export default function CreatePost() {
         <button
           type="submit"
           disabled={loading}
-          className="bg-[#02025f] text-white px-6 py-3 cursor-ponter rounded hover:bg-[#03038a]"
+          className="bg-[#02025f] text-white px-6 py-3 cursor-pointer rounded hover:bg-[#03038a]"
         >
           {loading ? "Creating..." : "Create Post"}
         </button>
