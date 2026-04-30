@@ -15,7 +15,7 @@ const Footer = () => {
 
 
    const footerNavItems = [
-     { name: "Home", href: "/" },
+     { name: "Home", href: "/home" },
      { name: "About", href: "about" },
      { name: "Events", href: "/event" }, // ✅ updated
      { name: "Contact", href: "contact" },
