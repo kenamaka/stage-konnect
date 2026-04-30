@@ -32,7 +32,7 @@ export default function RootPage() {
         {/* LOGO */}
         <div className="w-20 h-20 relative">
           <Image
-            src="/images/icon.png"
+            src="/images/logo.png"
             alt="Logo"
             fill
             className="object-contain"
@@ -41,7 +41,7 @@ export default function RootPage() {
         </div>
 
         {/* SPINNER */}
-        <div className="w-10 h-10 border-4 border-white/30 border-t-white rounded-full animate-spin"></div>
+        <div className="w-10 pt-16 h-10 border-4 border-white/30 border-t-white rounded-full animate-spin"></div>
       </div>
     </div>
   );
