@@ -19,7 +19,7 @@ const Navbar = () => {
   };
 
   const navItems = [
-    { name: "Home", href: "/" },
+    { name: "Home", href: "/home" },
     { name: "About", href: "about" },
     { name: "Events", href: "/event" }, // ✅ updated
     { name: "Contact", href: "contact" },
@@ -30,7 +30,7 @@ const Navbar = () => {
       <div className="max-w-[1300px] mx-auto flex justify-between items-center px-4 md:px-12 h-16">
         {/* Logo */}
         <div className="w-18 h-16 flex items-center cursor-pointer">
-          <Link href="/">
+          <Link href="/home">
             <img
               alt="logo"
               src="/images/logo.png"
