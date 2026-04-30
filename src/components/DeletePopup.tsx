@@ -28,7 +28,7 @@ export default function ConfirmDeleteModal({
         <div className="flex justify-end gap-3">
           <button
             onClick={onClose}
-            className="px-4 py-2 text-sm rounded-lg cursor-pointer bg-gray-100 hover:bg-gray-200"
+            className="px-4 py-2 text-gray-700 text-sm rounded-lg cursor-pointer bg-gray-100 hover:bg-gray-200"
           >
             Cancel
           </button>

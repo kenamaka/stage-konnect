@@ -63,7 +63,7 @@ const [selectedId, setSelectedId] = useState<string | null>(null);
                 {/* ⚙️ Actions */}
                 <td className="p-3 text-right space-x-2">
                   <Link
-                    href={`/dashboard/members/edit/${m.id}`}
+                    href={`/dashboard/edit/members/${m.id}`}
                     className="text-blue-500"
                   >
                     Edit

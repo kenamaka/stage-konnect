@@ -60,7 +60,7 @@ return (
 
               <td className="p-3 text-right space-x-3">
                 <Link
-                  href={`/dashboard/blogs/edit/${b.id}`}
+                  href={`/dashboard/edit/blogs/${b.id}`}
                   className="text-blue-500"
                 >
                   Edit
@@ -70,7 +70,7 @@ return (
                     setSelectedId(b.id);
                     setShowModal(true);
                   }}
-                  className="text-red-500"
+                  className="text-red-500 cursor-pointer"
                 >
                   Delete
                 </button>
@@ -101,7 +101,8 @@ return (
 
           <div className="flex gap-4 mt-3 text-sm">
             <Link
-              href={`/dashboard/blogs/edit/${b.id}`}
+                  href={`/dashboard/edit/blogs/${b.id}`}
+              
               className="text-blue-500"
             >
               Edit
