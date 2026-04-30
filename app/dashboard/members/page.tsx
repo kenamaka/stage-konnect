@@ -3,10 +3,12 @@
 import { useEffect, useState } from "react";
 import { supabase } from "@/lib/supabase";
 import Link from "next/link";
-
+import DeleteModal from "@/src/components/DeletePopup";
 export default function MembersPage() {
   const [members, setMembers] = useState<any[]>([]);
-
+const [selectedId, setSelectedId] = useState<string | null>(null);
+  const [showModal, setShowModal] = useState(false);
+  
   useEffect(() => {
     fetchMembers();
   }, []);
@@ -16,11 +18,13 @@ export default function MembersPage() {
     setMembers(data || []);
   };
 
-  const deleteMember = async (id: string) => {
-    const confirm = window.confirm("Delete this member?");
-    if (!confirm) return;
+  const confirmDelete = async () => {
+    if (!selectedId) return;
 
-    await supabase.from("members").delete().eq("id", id);
+    await supabase.from("members").delete().eq("id", selectedId);
+
+    setShowModal(false);
+    setSelectedId(null);
     fetchMembers();
   };
 
@@ -64,9 +68,11 @@ export default function MembersPage() {
                   >
                     Edit
                   </Link>
-
                   <button
-                    onClick={() => deleteMember(m.id)}
+                    onClick={() => {
+                      setSelectedId(m.id);
+                      setShowModal(true);
+                    }}
                     className="text-red-500"
                   >
                     Delete
@@ -76,7 +82,11 @@ export default function MembersPage() {
             ))}
           </tbody>
         </table>
-
+        <DeleteModal
+          isOpen={showModal}
+          onClose={() => setShowModal(false)}
+          onConfirm={confirmDelete}
+        />
       </div>
     </div>
   );
