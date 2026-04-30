@@ -194,8 +194,16 @@ export default function CreatePost() {
 
         {/* IMAGES */}
         <div>
-          <label className="block font-medium mb-2">Upload Images</label>
-          <input type="file" multiple onChange={handleImages} />
+          <label className="block font-medium mb-2 text-gray-700">
+            Upload Images
+          </label>
+
+          <input
+            type="file"
+            multiple
+            onChange={handleImages}
+            className="text-gray-700 cursor-pointer rounded bg-[#f0f0f0] border p-2"
+          />
 
           <div className="flex gap-3 mt-3 flex-wrap">
             {preview.map((src, i) => (

@@ -34,7 +34,7 @@ export default function UserMenu() {
       {/* BUTTON */}
       <button
         onClick={() => setOpen(!open)}
-        className="w-9 h-9 rounded-full bg-gray-100 flex items-center justify-center hover:bg-gray-200 transition"
+        className="w-9 h-9 rounded-full bg-gray-100 flex items-center cursor-pointer justify-center hover:bg-gray-200 transition"
       >
         <FiUser className="text-gray-600" size={18} />
       </button>
@@ -44,7 +44,7 @@ export default function UserMenu() {
         <div className="absolute right-0 mt-2 w-44 bg-white border border-gray-200 rounded-xl shadow-lg py-2 z-50">
           <button
             onClick={handleLogout}
-            className="w-full flex items-center gap-2 px-4 py-2 text-sm text-gray-700 hover:bg-gray-100 transition"
+            className="w-full flex items-center cursor-pointer gap-2 px-4 py-2 text-sm text-gray-700 hover:bg-gray-100 transition"
           >
             <FiLogOut size={16} />
             Logout
