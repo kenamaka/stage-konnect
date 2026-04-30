@@ -91,7 +91,7 @@ export default function LoginPage() {
           <div className="flex justify-center mb-4">
             <div className="w-14 h-14 relative">
               <Image
-                src="/logo.png"
+                src="/images/icon.png"
                 alt="Logo"
                 fill
                 className="object-contain"
