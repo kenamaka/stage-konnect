@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useState,useEffect } from "react";
 import { motion } from "framer-motion";
 import { useRouter } from "next/navigation";
 import { createClient } from "@/lib/client";
@@ -17,6 +17,19 @@ export default function LoginPage() {
   const router = useRouter();
   const supabase = createClient();
 
+  // check session
+
+  useEffect(() => {
+    const checkSession = async () => {
+      const { data } = await supabase.auth.getSession();
+
+      if (data.session) {
+        router.push("/dashboard");
+      }
+    };
+
+    checkSession();
+  }, []);
   const handleSendOtp = async (e: React.FormEvent) => {
     e.preventDefault();
     setLoading(true);
@@ -36,7 +49,6 @@ export default function LoginPage() {
 
     const { error } = await supabase.auth.signInWithOtp({
       email,
-      options: { shouldCreateUser: false },
     });
 
     if (error) setError(error.message);
@@ -62,9 +74,9 @@ export default function LoginPage() {
       return;
     }
 
-    setShowModal(false);
-    router.push("/dashboard");
-  };
+  //   setShowModal(false);
+  //   router.push("/dashboard");
+  // };
 
   return (
     <div className="min-h-screen flex items-center justify-center bg-gradient-to-br from-gray-100 via-white to-gray-200 px-4">
