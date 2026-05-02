@@ -4,23 +4,27 @@ import { useEffect, useState } from "react";
 import { supabase } from "@/lib/supabase";
 import { useRouter } from "next/navigation";
 
-type Blog = {
+type Member = {
   id: string;
-  title: string;
+  name: string;
 };
 
 export default function CreatePost() {
   const router = useRouter();
 
-  const [members, setBlogs] = useState<Blog[]>([]);
+  const [members, setMembers] = useState<Member[]>([]);
   const [loading, setLoading] = useState(false);
+
+  // ✅ AUTHOR SEARCH STATE
+  const [search, setSearch] = useState("Admin");
+  const [open, setOpen] = useState(false);
 
   const [form, setForm] = useState({
     title: "",
     desc: "",
     about: "",
     category: "Event",
-    author: "",
+    author: "Admin", // ✅ default
     location: "",
     date: "",
   });
@@ -28,15 +32,22 @@ export default function CreatePost() {
   const [images, setImages] = useState<File[]>([]);
   const [preview, setPreview] = useState<string[]>([]);
 
-  // ✅ FETCH MEMBERS FOR AUTHOR SELECT
+  // ✅ FETCH MEMBERS
   useEffect(() => {
-    fetchBlogs();
+    fetchMembers();
   }, []);
 
-  const fetchBlogs = async () => {
-    const { data } = await supabase.from("blogs").select("id, title");
-    setBlogs(data || []);
+  const fetchMembers = async () => {
+    const { data } = await supabase.from("members").select("id, name");
+    setMembers(data || []);
   };
+
+  // ✅ CLOSE DROPDOWN ON OUTSIDE CLICK
+  useEffect(() => {
+    const handleClickOutside = () => setOpen(false);
+    document.addEventListener("click", handleClickOutside);
+    return () => document.removeEventListener("click", handleClickOutside);
+  }, []);
 
   // INPUT HANDLER
   const handleChange = (
@@ -47,15 +58,21 @@ export default function CreatePost() {
     setForm({ ...form, [e.target.name]: e.target.value });
   };
 
-  // MULTIPLE IMAGE HANDLER
+  // ✅ AUTHOR LIST (Admin + Members)
+  const allAuthors = [{ id: "Admin", name: "Admin" }, ...members];
+
+  const filteredMembers = allAuthors.filter((m) =>
+    m.name.toLowerCase().includes(search.toLowerCase()),
+  );
+
+  // IMAGE HANDLER
   const handleImages = (e: React.ChangeEvent<HTMLInputElement>) => {
     const files = Array.from(e.target.files || []);
-
     setImages(files);
     setPreview(files.map((file) => URL.createObjectURL(file)));
   };
 
-  // UPLOAD MULTIPLE IMAGES
+  // UPLOAD IMAGES
   const uploadImages = async () => {
     const urls: string[] = [];
 
@@ -100,7 +117,7 @@ export default function CreatePost() {
           author: form.author,
           location: form.location,
           date: form.date,
-          img: imageUrls[0] || "", // main image
+          img: imageUrls[0] || "",
           event_pics: imageUrls,
           timeStamp: new Date().toISOString(),
         },
@@ -111,9 +128,9 @@ export default function CreatePost() {
       alert("Post created successfully 🎉");
       router.push("/dashboard/blogs");
     } catch (err: any) {
-      console.error("FULL ERROR:", err);
-      alert(err.message);
-    }  finally {
+      console.error(err);
+      alert("Error creating post");
+    } finally {
       setLoading(false);
     }
   };
@@ -129,7 +146,7 @@ export default function CreatePost() {
         <input
           name="title"
           placeholder="Title"
-          className="w-full border p-3 rounded text-gray-700"
+          className="w-full border p-3 rounded"
           onChange={handleChange}
           required
         />
@@ -138,7 +155,7 @@ export default function CreatePost() {
         <textarea
           name="desc"
           placeholder="Short Description"
-          className="w-full border p-3 rounded text-gray-700"
+          className="w-full border p-3 rounded"
           onChange={handleChange}
         />
 
@@ -146,14 +163,14 @@ export default function CreatePost() {
         <textarea
           name="about"
           placeholder="Full Content"
-          className="w-full border p-3 rounded text-gray-700"
+          className="w-full border p-3 rounded"
           onChange={handleChange}
         />
 
         {/* CATEGORY */}
         <select
           name="category"
-          className="w-full border p-3 rounded text-gray-700"
+          className="w-full border p-3 rounded"
           onChange={handleChange}
         >
           <option value="Event">Event</option>
@@ -161,26 +178,52 @@ export default function CreatePost() {
           <option value="Project">Project</option>
         </select>
 
-        {/* AUTHOR */}
-        <select
-          name="author"
-          className="w-full border p-3 rounded text-gray-700"
-          onChange={handleChange}
-          required
-        >
-          <option value="">Select Author</option>
-          {members.map((b) => (
-            <option key={b.id} value={b.id}>
-              {b.title}
-            </option>
-          ))}
-        </select>
+        {/* ✅ AUTHOR SEARCH */}
+        <div className="relative">
+          <label className="block mb-2 font-medium">Author</label>
+
+          <input
+            type="text"
+            placeholder="Search author..."
+            className="w-full border p-3 rounded"
+            value={search}
+            onChange={(e) => setSearch(e.target.value)}
+            onFocus={() => setOpen(true)}
+            onClick={(e) => e.stopPropagation()}
+          />
+
+          {open && (
+            <div className="absolute z-50 bg-white border w-full mt-1 max-h-48 overflow-y-auto rounded shadow">
+              {filteredMembers.length > 0 ? (
+                filteredMembers.map((m) => (
+                  <div
+                    key={m.id}
+                    onClick={() => {
+                      setForm({ ...form, author: m.id });
+                      setSearch(m.name);
+                      setOpen(false);
+                    }}
+                    className="p-3 hover:bg-gray-100 cursor-pointer flex justify-between"
+                  >
+                    <span>{m.name}</span>
+
+                    {m.id === "Admin" && (
+                      <span className="text-xs text-blue-500">System</span>
+                    )}
+                  </div>
+                ))
+              ) : (
+                <p className="p-3 text-gray-400">No results</p>
+              )}
+            </div>
+          )}
+        </div>
 
         {/* LOCATION */}
         <input
           name="location"
           placeholder="Location"
-          className="w-full border p-3 rounded text-gray-700"
+          className="w-full border p-3 rounded"
           onChange={handleChange}
         />
 
@@ -188,22 +231,14 @@ export default function CreatePost() {
         <input
           type="date"
           name="date"
-          className="w-full border p-3 rounded text-gray-700"
+          className="w-full border p-3 rounded"
           onChange={handleChange}
         />
 
         {/* IMAGES */}
         <div>
-          <label className="block font-medium mb-2 text-gray-700">
-            Upload Images
-          </label>
-
-          <input
-            type="file"
-            multiple
-            onChange={handleImages}
-            className="text-gray-700 cursor-pointer rounded bg-[#f0f0f0] border p-2"
-          />
+          <label className="block font-medium mb-2">Upload Images</label>
+          <input type="file" multiple onChange={handleImages} />
 
           <div className="flex gap-3 mt-3 flex-wrap">
             {preview.map((src, i) => (
@@ -220,7 +255,7 @@ export default function CreatePost() {
         <button
           type="submit"
           disabled={loading}
-          className="bg-[#02025f] text-white px-6 py-3 cursor-pointer rounded hover:bg-[#03038a]"
+          className="bg-[#02025f] text-white px-6 py-3 rounded hover:bg-[#03038a]"
         >
           {loading ? "Creating..." : "Create Post"}
         </button>
