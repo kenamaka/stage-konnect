@@ -146,7 +146,7 @@ export default function CreatePost() {
         <input
           name="title"
           placeholder="Title"
-          className="w-full border p-3 rounded"
+          className="w-full border text-gray-700 p-3 rounded"
           onChange={handleChange}
           required
         />
@@ -155,7 +155,7 @@ export default function CreatePost() {
         <textarea
           name="desc"
           placeholder="Short Description"
-          className="w-full border p-3 rounded"
+          className="w-full border text-gray-700 p-3 rounded"
           onChange={handleChange}
         />
 
@@ -163,14 +163,14 @@ export default function CreatePost() {
         <textarea
           name="about"
           placeholder="Full Content"
-          className="w-full border p-3 rounded"
+          className="w-full border text-gray-700 p-3 rounded"
           onChange={handleChange}
         />
 
         {/* CATEGORY */}
         <select
           name="category"
-          className="w-full border p-3 rounded"
+          className="w-full border p-3 text-gray-700 rounded"
           onChange={handleChange}
         >
           <option value="Event">Event</option>
@@ -180,12 +180,12 @@ export default function CreatePost() {
 
         {/* ✅ AUTHOR SEARCH */}
         <div className="relative">
-          <label className="block mb-2 font-medium">Author</label>
+          <label className="block mb-2 text-gray-700 font-medium">Author</label>
 
           <input
             type="text"
             placeholder="Search author..."
-            className="w-full border p-3 rounded"
+            className="w-full border text-gray-700 p-3 rounded"
             value={search}
             onChange={(e) => setSearch(e.target.value)}
             onFocus={() => setOpen(true)}
@@ -193,7 +193,7 @@ export default function CreatePost() {
           />
 
           {open && (
-            <div className="absolute z-50 bg-white border w-full mt-1 max-h-48 overflow-y-auto rounded shadow">
+            <div className="absolute z-50 bg-white border w-full text-gray-700 mt-1 max-h-48 overflow-y-auto rounded shadow">
               {filteredMembers.length > 0 ? (
                 filteredMembers.map((m) => (
                   <div
@@ -223,7 +223,7 @@ export default function CreatePost() {
         <input
           name="location"
           placeholder="Location"
-          className="w-full border p-3 rounded"
+          className="w-full border p-3 text-gray-700 rounded"
           onChange={handleChange}
         />
 
@@ -231,14 +231,19 @@ export default function CreatePost() {
         <input
           type="date"
           name="date"
-          className="w-full border p-3 rounded"
+          className="w-full border text-gray-700 p-3 rounded"
           onChange={handleChange}
         />
 
         {/* IMAGES */}
         <div>
-          <label className="block font-medium mb-2">Upload Images</label>
-          <input type="file" multiple onChange={handleImages} />
+          <label className="block font-medium mb-2 text-gray-700">Upload Images</label>
+          <input
+            type="file"
+            className="text-gray-700 cursor-pointer rounded bg-[#f0f0f0] border p-2"
+            multiple
+            onChange={handleImages}
+          />
 
           <div className="flex gap-3 mt-3 flex-wrap">
             {preview.map((src, i) => (
