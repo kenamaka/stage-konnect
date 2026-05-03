@@ -1,3 +1,5 @@
+export const dynamic = "force-dynamic";
+
 import Nav from "@/src/components/home/Nav";
 import Hero from "@/src/components/home/Hero";
 import AboutSection from "@/src/components/home/About";
@@ -10,53 +12,25 @@ import Visionier from "@/src/components/home/Visionier";
 
 export default async function Home() {
   // Fetch members from Supabase
-
-  let members = [];
-
-  let posts = [];
-
-  // for the community founder
-  let user = [];
-
-  try {
-    const { data, error } = await supabase
-      .from("members")
-      .select("*")
-      .eq("role", "founder") // 👈 filter here
-      .order("created_at", { ascending: false });
-
-    if (error) throw error;
-    if (data) user = data;
-  } catch (err) {
-    console.error("Error fetching posts:", err);
-  }
-
-  console.log("FOUNDER DATA:", user);
-
-  try {
-    const { data, error } = await supabase
+  const [postsRes, membersRes, founderRes] = await Promise.all([
+    supabase
       .from("blogs")
       .select("*")
-      .order("created_at", { ascending: false });
-
-    if (error) throw error;
-    if (data) posts = data;
-  } catch (err) {
-    console.error("Error fetching posts:", err);
-  }
-
-  try {
-    const { data, error } = await supabase
+      .order("created_at", { ascending: false }),
+    supabase
       .from("members")
       .select("*")
-      .order("created_at", { ascending: false });
+      .order("created_at", { ascending: false }),
+    supabase
+      .from("members")
+      .select("*")
+      .eq("role", "founder")
+      .order("created_at", { ascending: false }),
+  ]);
 
-    if (error) throw error;
-    if (data) members = data;
-  } catch (err) {
-    console.error("Error fetching members:", err);
-  }
-
+  const posts = postsRes.data || [];
+  const members = membersRes.data || [];
+  const user = founderRes.data || [];
   return (
     <div className="overflow-x-hidden bg-white">
       <Nav />
