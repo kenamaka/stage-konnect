@@ -2,16 +2,13 @@
 
 import { useRef, useEffect, useState } from "react";
 import { motion } from "framer-motion";
-import { AuthError } from "@supabase/supabase-js";
-import { timeStamp } from "console";
-
 
 type Posts = {
-  id: number;
+  id: string;
   title: string;
   desc: string;
   about: string;
-  img: string;
+  images: string[];
   date: string;
   category: string;
   author: string;
@@ -22,7 +19,6 @@ type Posts = {
 interface CommunityProps {
   posts: Posts[];
 }
-
 
 export default function Events({ posts }: CommunityProps) {
   const scrollRef = useRef<HTMLDivElement>(null);
@@ -44,7 +40,7 @@ export default function Events({ posts }: CommunityProps) {
   if (!hasMounted) return null;
 
   return (
-    <section id="blog-events" className="relative p-6 bg-[#f8fafc] ">
+    <section id="blog-events" className="relative p-6 bg-[#f8fafc]">
       {/* Header */}
       <div className="w-full px-6 md:px-18">
         <motion.div
@@ -69,19 +65,17 @@ export default function Events({ posts }: CommunityProps) {
         <div className="relative">
           <div
             ref={scrollRef}
-            // custom-scroll-container
             className="flex gap-2 md:gap-4 cursor-pointer custom-scroll-container overflow-x-auto scroll-smooth scrollbar-hide px-1"
-            // className="flex gap-4 overflow-x-auto scroll-smooth scrollbar-hide px-1"
           >
-            {posts.map((post, i) => (
+            {posts.map((post) => (
               <div
-                key={i}
+                key={post.id}
                 className="min-w-[90%] sm:min-w-[60%] md:min-w-[33%] lg:min-w-[30%] bg-white rounded-2xl overflow-hidden shadow-md group"
               >
                 {/* Image */}
                 <div className="relative h-[250px] overflow-hidden">
                   <img
-                    src={post.img}
+                    src={post.images?.[0] || "/fallback.jpg"}
                     alt={post.title}
                     className="w-full h-full object-cover group-hover:scale-110 transition duration-500"
                   />
@@ -102,7 +96,9 @@ export default function Events({ posts }: CommunityProps) {
                     {post.title}
                   </h3>
 
-                  <p className="text-gray-600 text-sm">{post.desc}</p>
+                  <p className="text-gray-600 text-sm line-clamp-3">
+                    {post.desc}
+                  </p>
 
                   <button className="mt-3 text-[#fea100] font-semibold hover:underline w-max">
                     {post.category === "Event" ? "View Event →" : "Read More →"}

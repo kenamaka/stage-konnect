@@ -11,16 +11,17 @@ import { supabase } from "@/lib/supabase";
 import Visionier from "@/src/components/home/Visionier";
 
 export default async function Home() {
-  // Fetch members from Supabase
   const [postsRes, membersRes, founderRes] = await Promise.all([
     supabase
       .from("blogs")
       .select("*")
       .order("created_at", { ascending: false }),
+
     supabase
       .from("members")
       .select("*")
       .order("created_at", { ascending: false }),
+
     supabase
       .from("members")
       .select("*")
@@ -28,9 +29,36 @@ export default async function Home() {
       .order("created_at", { ascending: false }),
   ]);
 
-  const posts = postsRes.data || [];
+  // ✅ TRANSFORM POSTS HERE
+  const posts =
+    postsRes.data?.map((item) => ({
+      id: item.id,
+      title: item.title,
+      desc: item.description || "",
+      about: item.about || "",
+
+      // ✅ handle multiple images correctly
+      images:
+        item.event_pics?.length > 0
+          ? item.event_pics
+          : item.image_url
+            ? [item.image_url]
+            : [],
+
+      // ✅ proper date handling
+      date: item.date
+        ? new Date(item.date).toLocaleDateString()
+        : new Date(item.created_at).toLocaleDateString(),
+
+      category: item.category || "General",
+      author: item.author || "Admin",
+      location: item.location || "Unknown",
+      timeStamp: item.created_at,
+    })) || [];
+
   const members = membersRes.data || [];
   const user = founderRes.data || [];
+
   return (
     <div className="overflow-x-hidden bg-white">
       <Nav />
@@ -38,7 +66,10 @@ export default async function Home() {
       <AboutSection />
       <Visionier user={user} />
       <Community members={members} />
+
+      {/* ✅ NOW CLEAN DATA */}
       <Events posts={posts} />
+
       <Contact />
       <Footer />
     </div>
