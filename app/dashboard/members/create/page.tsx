@@ -167,7 +167,7 @@ export default function CreateMember() {
           onChange={handleChange}
         >
           <option value="member">Member</option>
-          <option value="admin">Admin</option>
+          <option value="founder">Founder</option>
         </select>
 
         {/* PROFILE IMAGE */}
