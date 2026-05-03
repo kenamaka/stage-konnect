@@ -2,6 +2,7 @@
 
 import { useRef, useEffect, useState } from "react";
 import { motion } from "framer-motion";
+import Link from 'next/link';
 
 type Posts = {
   id: string;
@@ -91,18 +92,19 @@ export default function Events({ posts }: CommunityProps) {
                   <p className="text-sm text-gray-500">
                     {post.date} • {post.location}
                   </p>
-
                   <h3 className="text-xl font-bold text-[#02025f]">
                     {post.title}
                   </h3>
-
                   <p className="text-gray-600 text-sm line-clamp-3">
                     {post.desc}
                   </p>
-
-                  <button className="mt-3 text-[#fea100] font-semibold hover:underline w-max">
+                  import Link from "next/link";
+                  <Link
+                    href={`/post/${post.id}`}
+                    className="text-[#fea100] text-sm font-semibold hover:underline"
+                  >
                     {post.category === "Event" ? "View Event →" : "Read More →"}
-                  </button>
+                  </Link>{" "}
                 </div>
               </div>
             ))}
@@ -112,7 +114,7 @@ export default function Events({ posts }: CommunityProps) {
           <div className="absolute -bottom-10 right-6 flex gap-4 z-10">
             <button
               onClick={() => scroll("left")}
-              className="bg-[#fea100] p-4 rounded-full shadow hover:scale-105 transition"
+              className="bg-[#fea100] p-4 rounded-full cursor-pointer shadow hover:scale-105 transition"
             >
               <svg
                 xmlns="http://www.w3.org/2000/svg"
@@ -127,7 +129,7 @@ export default function Events({ posts }: CommunityProps) {
 
             <button
               onClick={() => scroll("right")}
-              className="bg-[#fea100] p-4 rounded-full shadow hover:scale-105 transition"
+              className="bg-[#fea100] p-4 rounded-full  cursor-pointer  shadow hover:scale-105 transition"
             >
               <svg
                 xmlns="http://www.w3.org/2000/svg"
