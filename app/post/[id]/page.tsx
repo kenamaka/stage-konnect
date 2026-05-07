@@ -18,12 +18,13 @@ type Blog = {
 export default async function BlogPage({
   params,
 }: {
-  params: { id: string };
-}) {
+  params: Promise<{ id: string }>;
+  }) {
+  const { id } = await params;
   const { data, error } = await supabase
     .from("blogs")
     .select("*")
-    .eq("id", params.id)
+    .eq("id", id)
     .single();
 
   if (error || !data) return notFound();

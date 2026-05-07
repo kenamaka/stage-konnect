@@ -98,7 +98,6 @@ export default function Events({ posts }: CommunityProps) {
                   <p className="text-gray-600 text-sm line-clamp-3">
                     {post.desc}
                   </p>
-                  import Link from "next/link";
                   <Link
                     href={`/post/${post.id}`}
                     className="text-[#fea100] text-sm font-semibold hover:underline"

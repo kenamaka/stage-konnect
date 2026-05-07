@@ -60,7 +60,7 @@ export default async function Home() {
   const user = founderRes.data || [];
 
   return (
-    <div className="overflow-x-hidden bg-white">
+    <div className="overflow-x-hidden bg-white">t
       <Nav />
       <Hero />
       <AboutSection />
