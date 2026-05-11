@@ -21,11 +21,22 @@ const [selectedId, setSelectedId] = useState<string | null>(null);
   const confirmDelete = async () => {
     if (!selectedId) return;
 
-    await supabase.from("members").delete().eq("id", selectedId);
+    try {
+      const { error } = await supabase
+        .from("members")
+        .delete()
+        .eq("id", selectedId);
 
-    setShowModal(false);
-    setSelectedId(null);
-    fetchMembers();
+      if (error) throw error;
+
+      setMembers((prev) => prev.filter((m) => m.id !== selectedId));
+
+      setShowModal(false);
+      setSelectedId(null);
+    } catch (err) {
+      console.error(err);
+      alert("Unable to delete member");
+    }
   };
 
   return (
