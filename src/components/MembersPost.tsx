@@ -11,23 +11,25 @@ export default function MemberPosts({
   user: any;
 }) {
   if (!blogs.length) {
-    return (
-      <div className="max-w-[1100px] mx-auto px-4 md:px-12 mt-10 pb-24">
-        <h2 className="text-lg font-semibold text-gray-900 mb-4">
-          Recent Activity
-        </h2>
+      return (
+        <div>
+          {/* <div className="max-w-[1100px] mx-auto px-4 md:px-12 mt-10 pb-24">
+            <h2 className="text-lg font-semibold text-gray-900 mb-4">
+              Recent Activity
+            </h2>
 
-        <div className="bg-white border border-gray-100 rounded-2xl p-8 text-center text-gray-500">
-          No posts yet.
+            <div className="bg-white border border-gray-100 rounded-2xl p-8 text-center text-gray-500">
+              No posts yet.
+            </div>
+          </div> */}
         </div>
-      </div>
-    );
+      );
   }
 
   return (
     <div className="max-w-[1100px] mx-auto px-4 md:px-12 mt-10 pb-24">
       <h2 className="text-lg font-semibold text-gray-900 mb-4">
-        Recent Activity
+        {!blogs.length ? "" : "Recent Activity"}
       </h2>
 
       <div className="grid md:grid-cols-2 gap-6">
