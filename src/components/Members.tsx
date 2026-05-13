@@ -41,9 +41,9 @@ export default function Members({ user }: any) {
             </div>
 
             {/* Inline Connect */}
-            <button className="bg-[#02025f] text-white px-5 py-2 rounded-full text-sm font-medium hover:bg-[#004182] transition">
+            {/* <button className="bg-[#02025f] text-white px-5 py-2 rounded-full text-sm font-medium hover:bg-[#004182] transition">
               Connect
-            </button>
+            </button> */}
           </div>
 
           <p className="text-gray-600 text-sm mt-4 max-w-2xl">{user.bio}</p>
@@ -60,93 +60,10 @@ export default function Members({ user }: any) {
         </div>
       </div>
 
-      {/* ================= ABOUT SECTION ================= */}
-      <div className="max-w-[1100px] mx-auto px-4 md:px-12 mt-8">
-        <div className="grid md:grid-cols-2 gap-6">
-          {/* About Text */}
-          <motion.div
-            whileHover={{ scale: 1.01 }}
-            className="bg-white rounded-2xl border border-gray-100 shadow-sm p-6"
-          >
-            <h2 className="text-lg font-semibold text-gray-900 mb-3">About</h2>
-            <p className="text-gray-600 text-sm leading-relaxed">
-              {user.about}
-            </p>
-          </motion.div>
-
-          {/* About Image */}
-          <motion.div
-            whileHover={{ scale: 1.01 }}
-            className="relative h-[250px] rounded-2xl overflow-hidden shadow-sm border border-gray-100"
-          >
-            <Image
-              src={user.about_img}
-              alt="About user"
-              fill
-              className="object-cover"
-            />
-          </motion.div>
-        </div>
-      </div>
-
-      {/* ================= ACTIVITY SECTION ================= */}
-      <div className="max-w-[1100px] mx-auto px-4 md:px-12 mt-10 pb-24">
-        <h2 className="text-lg font-semibold text-gray-900 mb-4">
-          Recent Activity
-        </h2>
-
-        <div className="grid md:grid-cols-2 gap-6">
-          {[1, 2, 3, 4].map((item) => (
-            <motion.div
-              key={item}
-              whileHover={{ scale: 1.02 }}
-              transition={{ duration: 0.2 }}
-              className="bg-white rounded-xl border border-gray-100 p-4 hover:shadow-md"
-            >
-              {/* Header */}
-              <div className="flex items-center gap-3 mb-3">
-                <img
-                  src={user.profile_img}
-                  className="w-10 h-10 rounded-full object-cover"
-                />
-                <div>
-                  <p className="text-sm font-semibold text-gray-900">
-                    {user.name}
-                  </p>
-                  <p className="text-xs text-gray-500">2 days ago</p>
-                </div>
-              </div>
-
-              {/* Content */}
-              <p className="text-sm text-gray-700 mb-3">
-                Building sustainable businesses in rural areas and helping local
-                entrepreneurs scale effectively.
-              </p>
-
-              {/* Image */}
-              <div className="relative h-[160px] rounded-lg overflow-hidden mb-3">
-                <Image
-                  src={`/images/blog${item}.jpg`}
-                  alt="Activity"
-                  fill
-                  className="object-cover"
-                />
-              </div>
-
-              {/* Engagement */}
-              <div className="flex justify-between text-xs text-gray-500">
-                <span>👍 24</span>
-                <span>💬 8 comments</span>
-              </div>
-            </motion.div>
-          ))}
-        </div>
-      </div>
-
-      {/* ================= FLOATING BUTTON ================= */}
-      <button className="fixed bottom-6 right-6 bg-[#f66700] text-white px-5 py-3 rounded-full shadow-lg hover:scale-105 transition">
+          {/* ================= FLOATING BUTTON ================= */}
+      {/* <button className="fixed bottom-6 right-6 bg-[#f66700] text-white px-5 py-3 rounded-full shadow-lg hover:scale-105 transition">
         + Connect
-      </button>
+      </button> */}
     </div>
   );
 }

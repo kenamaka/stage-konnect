@@ -142,6 +142,8 @@ export default function CreateMember() {
           placeholder="Title"
           className="w-full border p-3 rounded text-gray-700  "
           onChange={handleChange}
+          required
+
         />
 
         {/* BIO */}
@@ -150,6 +152,7 @@ export default function CreateMember() {
           placeholder="Short Bio"
           className="w-full border p-3 rounded text-gray-700"
           onChange={handleChange}
+          required
         />
 
         {/* ABOUT */}
@@ -158,6 +161,7 @@ export default function CreateMember() {
           placeholder="About Member"
           className="w-full border p-3 rounded text-gray-700"
           onChange={handleChange}
+          required
         />
 
         {/* ROLE */}
@@ -165,15 +169,16 @@ export default function CreateMember() {
           name="role"
           className="w-full border p-3 rounded text-gray-700"
           onChange={handleChange}
+          required
         >
           <option value="member">Member</option>
-          <option value="founder">Founder</option>
+          {/* <option value="founder">Founder</option> */}
         </select>
 
         {/* PROFILE IMAGE */}
         <div>
           <label className="block font-medium text-gray-700 mb-2">Profile Image</label>
-          <input type="file" onChange={(e) => handleImage(e, "profile")} className="text-gray-700 cursor-pointer rounded bg-[#f0f0f0] border p-2" />
+          <input type="file" onChange={(e) => handleImage(e, "profile")} required className="text-gray-700 cursor-pointer rounded bg-[#f0f0f0] border p-2" />
           {preview.profile && (
             <img
               src={preview.profile}
@@ -185,7 +190,7 @@ export default function CreateMember() {
         {/* COVER IMAGE */}
         <div>
           <label className="block font-medium  text-gray-700 mb-2">Cover Image</label>
-          <input type="file" onChange={(e) => handleImage(e, "cover")} className="text-gray-700 cursor-pointer rounded bg-[#f0f0f0] border p-2" />
+          <input type="file" onChange={(e) => handleImage(e, "cover")} required className="text-gray-700 cursor-pointer rounded bg-[#f0f0f0] border p-2" />
           {preview.cover && (
             <img
               src={preview.cover}
@@ -197,7 +202,7 @@ export default function CreateMember() {
         {/* ABOUT IMAGE */}
         <div>
           <label className="block font-medium mb-2 text-gray-700">About Image</label>
-          <input type="file" onChange={(e) => handleImage(e, "about")} className="text-gray-700 cursor-pointer rounded bg-[#f0f0f0] border p-2" />
+          <input type="file" onChange={(e) => handleImage(e, "about")} required className="text-gray-700 cursor-pointer rounded bg-[#f0f0f0] border p-2" />
           {preview.about && (
             <img
               src={preview.about}
