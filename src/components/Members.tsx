@@ -60,7 +60,37 @@ export default function Members({ user }: any) {
         </div>
       </div>
 
-          {/* ================= FLOATING BUTTON ================= */}
+      {/* ================= ABOUT SECTION ================= */}
+      <div className="max-w-[1100px] mx-auto px-4 md:px-12 mt-8">
+        <div className="grid md:grid-cols-2 gap-6">
+          {/* About Text */}
+          <motion.div
+            whileHover={{ scale: 1.01 }}
+            className="bg-white rounded-2xl border border-gray-100 shadow-sm p-6"
+          >
+            <h2 className="text-lg font-semibold text-gray-900 mb-3">About</h2>
+            <p className="text-gray-600 text-sm leading-relaxed">
+              {user.about}
+            </p>
+          </motion.div>
+
+          {/* About Image */}
+          <motion.div
+            whileHover={{ scale: 1.01 }}
+            className="relative h-[250px] rounded-2xl overflow-hidden shadow-sm border border-gray-100"
+          >
+            <Image
+              src={user.about_img}
+              alt="About user"
+              fill
+              className="object-cover"
+            />
+          </motion.div>
+        </div>
+      </div>
+
+
+      {/* ================= FLOATING BUTTON ================= */}
       {/* <button className="fixed bottom-6 right-6 bg-[#f66700] text-white px-5 py-3 rounded-full shadow-lg hover:scale-105 transition">
         + Connect
       </button> */}
