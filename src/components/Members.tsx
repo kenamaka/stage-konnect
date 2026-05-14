@@ -4,6 +4,8 @@ import Image from "next/image";
 import { motion } from "framer-motion";
 
 export default function Members({ user }: any) {
+
+  console.log("Rendering Members component for user:", user);
   return (
     <div className="w-full bg-gray-50 min-h-screen mb-10">
       {/* ================= COVER SECTION ================= */}
