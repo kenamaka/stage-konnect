@@ -35,4 +35,28 @@ body {
   @apply w-full p-3 border border-gray-300 rounded-lg;
 }
 
+.input {
+  width: 100%;
+  border: 1px solid #e5e7eb;
+  background: white;
+  padding: 14px;
+  border-radius: 14px;
+  color: #374151;
+  outline: none;
+  transition: 0.2s ease;
+}
+
+.input:focus {
+  border-color: #02025f;
+  box-shadow: 0 0 0 3px rgba(2, 2, 95, 0.08);
+}
+
+.label {
+  display: block;
+  margin-bottom: 8px;
+  font-size: 14px;
+  font-weight: 600;
+  color: #374151;
+}
+
 
