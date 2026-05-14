@@ -1,5 +1,7 @@
 import { supabase } from "@/lib/supabase";
 import { notFound } from "next/navigation";
+import Nav from '@/src/components/home/Nav';
+import Footer from '@/src/components/home/Footer';
 
 type Blog = {
   id: string;
@@ -39,6 +41,8 @@ export default async function BlogPage({
       : [];
 
   return (
+    <>
+      <Nav/>
     <section className="bg-white min-h-screen py-16 px-6 md:px-20">
       <div className="max-w-4xl mx-auto">
         {/* Category */}
@@ -93,6 +97,8 @@ export default async function BlogPage({
           </div>
         )}
       </div>
-    </section>
+      </section>
+      <Footer />
+      </>
   );
 }

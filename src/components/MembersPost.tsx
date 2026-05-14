@@ -63,7 +63,7 @@ console.log("Blogs for user:", user.name, blogs);
             </div>
 
             {/* IMAGE (BOLD FEATURED STYLE) */}
-            <div className="relative w-full h-[260px] md:h-[320px]">
+            <div className="relative w-full mt-8 h-[260px] md:h-[320px]">
               <img
                 // src={blog.about_img}
                 src={blog.event_pics?.[0] || "/fallback.jpg"}

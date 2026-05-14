@@ -4,7 +4,6 @@ import Image from "next/image";
 import { motion } from "framer-motion";
 
 export default function Members({ user }: any) {
-
   console.log("Rendering Members component for user:", user);
   return (
     <div className="w-full bg-gray-50 min-h-screen mb-10">
@@ -89,7 +88,6 @@ export default function Members({ user }: any) {
           </motion.div>
         </div>
       </div>
-
 
       {/* ================= FLOATING BUTTON ================= */}
       {/* <button className="fixed bottom-6 right-6 bg-[#f66700] text-white px-5 py-3 rounded-full shadow-lg hover:scale-105 transition">
