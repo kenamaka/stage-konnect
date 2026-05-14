@@ -65,7 +65,8 @@ export default function MemberPosts({
             {/* IMAGE (BOLD FEATURED STYLE) */}
             <div className="relative w-full h-[260px] md:h-[320px]">
               <Image
-                src={blog.about_img}
+                // src={blog.about_img}
+                src={blog.images?.[0] || "/fallback.jpg"}
                 alt={blog.title}
                 fill
                 className="object-cover"
@@ -77,7 +78,7 @@ export default function MemberPosts({
               <span className="px-2 py-1 bg-gray-100 rounded-full">
                 {blog.category}
               </span>
-              <span>{blog.category =="Event" ? blog.location : ""}</span>
+              <span>{blog.category == "Event" ? blog.location : ""}</span>
             </div>
           </motion.div>
         ))}

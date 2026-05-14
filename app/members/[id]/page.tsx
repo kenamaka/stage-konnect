@@ -39,7 +39,7 @@ const Page = async ({ params }: PageProps) => {
   }
 
   return (
-    <div className="bg-white">
+    <div className="bg-gray-50">
       <Nav />
       <Members user={memberData} />
       <MemberPosts user={memberData} blogs={blogs || []} />
