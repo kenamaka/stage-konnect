@@ -5,7 +5,7 @@ import { motion } from "framer-motion";
 
 export default function Members({ user }: any) {
   return (
-    <div className="w-full bg-gray-50 min-h-screen">
+    <div className="w-full bg-gray-50 min-h-screen mb-10">
       {/* ================= COVER SECTION ================= */}
       <div className="relative w-full h-[220px] md:h-[360px] bg-gray-200">
         <img
@@ -83,7 +83,7 @@ export default function Members({ user }: any) {
               src={user.about_img}
               alt="About user"
               fill
-              className="object-cover"
+              className="w-full h-full object-cover"
             />
           </motion.div>
         </div>
