@@ -14,7 +14,7 @@ export default function MemberPosts({
   if (!blogs.length) {
     return <div className="bg-white mt-10"></div>;
   }
-
+console.log("Blogs for user:", user.name, blogs);
   return (
     <div className="max-w-[700px] mx-auto bg-white px-4 md:px-0 mt-10 pb-24">
       {/* Header */}
@@ -69,7 +69,9 @@ export default function MemberPosts({
                 src={blog.images?.[0] || "/fallback.jpg"}
                 alt={blog.title}
                 fill
-                className="object-cover"
+                // className="object-cover"
+                    className="w-full h-full object-cover group-hover:scale-110 transition duration-500"
+
               />
             </div>
 
