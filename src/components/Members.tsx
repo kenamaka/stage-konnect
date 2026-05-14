@@ -81,10 +81,9 @@ export default function Members({ user }: any) {
             whileHover={{ scale: 1.01 }}
             className="relative h-[250px] rounded-2xl overflow-hidden shadow-sm border border-gray-100"
           >
-            <Image
+            <img
               src={user.about_img}
               alt="About user"
-              fill
               className="w-full h-full object-cover"
             />
           </motion.div>

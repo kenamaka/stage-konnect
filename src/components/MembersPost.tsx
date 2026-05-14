@@ -64,11 +64,10 @@ console.log("Blogs for user:", user.name, blogs);
 
             {/* IMAGE (BOLD FEATURED STYLE) */}
             <div className="relative w-full h-[260px] md:h-[320px]">
-              <Image
+              <img
                 // src={blog.about_img}
                 src={blog.event_pics?.[0] || "/fallback.jpg"}
                 alt={blog.title}
-                fill
                 // className="object-cover"
                     className="w-full h-full object-cover group-hover:scale-110 transition duration-500"
 
