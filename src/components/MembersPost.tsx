@@ -66,7 +66,7 @@ console.log("Blogs for user:", user.name, blogs);
             <div className="relative w-full h-[260px] md:h-[320px]">
               <Image
                 // src={blog.about_img}
-                src={blog.images?.[0] || "/fallback.jpg"}
+                src={blog.image_url || "/fallback.jpg"}
                 alt={blog.title}
                 fill
                 // className="object-cover"
