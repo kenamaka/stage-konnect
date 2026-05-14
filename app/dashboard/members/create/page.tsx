@@ -1,61 +1,101 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
+import { useParams, useRouter } from "next/navigation";
 import { supabase } from "@/lib/supabase";
-import { useRouter } from "next/navigation";
 
-export default function CreateMember() {
+export default function EditPage() {
+  const params = useParams();
   const router = useRouter();
 
-  const [form, setForm] = useState({
-    name: "",
-    title: "",
-    bio: "",
-    about: "",
-    role: "member",
+  const type = params.type as string;
+  const id = params.id as string;
+
+  const [form, setForm] = useState<any>({});
+  const [loading, setLoading] = useState(false);
+
+  // IMAGE FILES
+  const [images, setImages] = useState<any>({
+    profile: null,
+    cover: null,
+    about: null,
   });
 
-  const [images, setImages] = useState({
-    profile: null as File | null,
-    cover: null as File | null,
-    about: null as File | null,
-  });
-
-  const [preview, setPreview] = useState({
+  // IMAGE PREVIEW
+  const [preview, setPreview] = useState<any>({
     profile: "",
     cover: "",
     about: "",
   });
 
-  const [loading, setLoading] = useState(false);
+  // =========================
+  // FETCH DATA
+  // =========================
+  useEffect(() => {
+    const fetchData = async () => {
+      const { data, error } = await supabase
+        .from(type)
+        .select("*")
+        .eq("id", id)
+        .single();
 
-  // TEXT INPUT
+      if (error) {
+        console.error(error);
+        return;
+      }
+
+      setForm(data);
+
+      // preload previews
+      setPreview({
+        profile: data.profile_img || "",
+        cover: data.cover_img || "",
+        about: data.about_img || "",
+      });
+    };
+
+    if (type && id) fetchData();
+  }, [type, id]);
+
+  // =========================
+  // TEXT CHANGE
+  // =========================
   const handleChange = (
-    e: React.ChangeEvent<
-      HTMLInputElement | HTMLTextAreaElement | HTMLSelectElement
-    >,
+    e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>,
   ) => {
-    setForm({ ...form, [e.target.name]: e.target.value });
+    setForm({
+      ...form,
+      [e.target.name]: e.target.value,
+    });
   };
 
-  // IMAGE HANDLER
+  // =========================
+  // IMAGE CHANGE
+  // =========================
   const handleImage = (
     e: React.ChangeEvent<HTMLInputElement>,
-    type: "profile" | "cover" | "about",
+    imageType: "profile" | "cover" | "about",
   ) => {
     const file = e.target.files?.[0];
+
     if (!file) return;
 
-    setImages((prev) => ({ ...prev, [type]: file }));
-    setPreview((prev) => ({
+    setImages((prev: any) => ({
       ...prev,
-      [type]: URL.createObjectURL(file),
+      [imageType]: file,
+    }));
+
+    setPreview((prev: any) => ({
+      ...prev,
+      [imageType]: URL.createObjectURL(file),
     }));
   };
 
-  // UPLOAD FUNCTION
+  // =========================
+  // UPLOAD IMAGE
+  // =========================
   const uploadImage = async (file: File) => {
-    const fileName = `member-${Date.now()}-${file.name}`;
+    const fileName = `${Date.now()}-${file.name}`;
 
     const { error } = await supabase.storage
       .from("members-images")
@@ -70,154 +110,171 @@ export default function CreateMember() {
     return data.publicUrl;
   };
 
-  // SUBMIT
-  const handleSubmit = async (e: React.FormEvent) => {
+  // =========================
+  // UPDATE
+  // =========================
+  const handleSubmit = async (e: any) => {
     e.preventDefault();
 
     try {
       setLoading(true);
 
-      let profileUrl = "";
-      let coverUrl = "";
-      let aboutUrl = "";
+      let updatedData = { ...form };
 
+      // upload changed images only
       if (images.profile) {
-        profileUrl = await uploadImage(images.profile);
+        updatedData.profile_img = await uploadImage(images.profile);
       }
 
       if (images.cover) {
-        coverUrl = await uploadImage(images.cover);
+        updatedData.cover_img = await uploadImage(images.cover);
       }
 
       if (images.about) {
-        aboutUrl = await uploadImage(images.about);
+        updatedData.about_img = await uploadImage(images.about);
       }
 
-      const slug = form.name.toLowerCase().replace(/\s+/g, "-");
-
-      const { error } = await supabase.from("members").insert([
-        {
-          id: slug,
-          name: form.name,
-          title: form.title,
-          bio: form.bio,
-          about: form.about,
-          role: form.role,
-          profile_img: profileUrl,
-          cover_img: coverUrl,
-          about_img: aboutUrl,
-        },
-      ]);
+      const { error } = await supabase
+        .from(type)
+        .update(updatedData)
+        .eq("id", id);
 
       if (error) throw error;
 
-      alert("Member created successfully 🎉");
+      alert("Updated successfully 🎉");
 
-      router.push("/dashboard/members");
+      router.push(`/dashboard/${type}`);
     } catch (err: any) {
-      console.error("FULL ERROR:", err);
+      console.error(err);
       alert(err.message);
     } finally {
       setLoading(false);
     }
   };
 
+  // =========================
+  // IMAGE FIELD
+  // =========================
+  const ImageField = ({ label, previewUrl, type }: any) => (
+    <div className="space-y-3">
+      <label className="block font-medium text-gray-700">{label}</label>
+
+      <input
+        type="file"
+        onChange={(e) => handleImage(e, type)}
+        className="text-sm border p-2 rounded-lg bg-gray-50 w-full"
+      />
+
+      {previewUrl && (
+        <img
+          src={previewUrl}
+          className={`rounded-xl border object-cover ${
+            type === "profile" ? "w-28 h-28 rounded-full" : "w-full h-48"
+          }`}
+        />
+      )}
+    </div>
+  );
+
+  // =========================
+  // MEMBERS FORM
+  // =========================
+  const renderMembers = () => (
+    <>
+      <input
+        name="name"
+        value={form.name || ""}
+        onChange={handleChange}
+        placeholder="Full Name"
+        className="input"
+      />
+
+      <input
+        name="title"
+        value={form.title || ""}
+        onChange={handleChange}
+        placeholder="Title"
+        className="input"
+      />
+
+      <textarea
+        name="bio"
+        value={form.bio || ""}
+        onChange={handleChange}
+        placeholder="Short Bio"
+        className="input h-28"
+      />
+
+      <textarea
+        name="about"
+        value={form.about || ""}
+        onChange={handleChange}
+        placeholder="About"
+        className="input h-40"
+      />
+
+      <div className="grid md:grid-cols-2 gap-6">
+        <ImageField
+          label="Profile Image"
+          previewUrl={preview.profile}
+          type="profile"
+        />
+
+        <ImageField
+          label="Cover Image"
+          previewUrl={preview.cover}
+          type="cover"
+        />
+      </div>
+
+      <ImageField label="About Image" previewUrl={preview.about} type="about" />
+    </>
+  );
+
+  // =========================
+  // BLOGS FORM
+  // =========================
+  const renderBlogs = () => (
+    <>
+      <input
+        name="title"
+        value={form.title || ""}
+        onChange={handleChange}
+        placeholder="Title"
+        className="input"
+      />
+
+      <textarea
+        name="content"
+        value={form.content || ""}
+        onChange={handleChange}
+        placeholder="Content"
+        className="input h-48"
+      />
+
+      <ImageField label="Cover Image" previewUrl={preview.cover} type="cover" />
+    </>
+  );
+
   return (
-    <div className="max-w-3xl mx-auto bg-white p-6 rounded-xl shadow">
-      <h2 className="text-2xl font-bold mb-6 text-[#02025f]">Create Member</h2>
+    <div className="max-w-4xl mx-auto pb-20">
+      <h1 className="text-3xl font-bold mb-8 capitalize text-[#02025f]">
+        Edit {type}
+      </h1>
 
-      <form onSubmit={handleSubmit} className="space-y-5">
-        {/* NAME */}
-        <input
-          name="name"
-          placeholder="Full Name"
-          className="w-full border p-3 rounded text-gray-700"
-          onChange={handleChange}
-          required
-        />
+      <form
+        onSubmit={handleSubmit}
+        className="bg-white p-8 rounded-2xl shadow-sm border space-y-6"
+      >
+        {type === "members" && renderMembers()}
+        {type === "blogs" && renderBlogs()}
 
-        {/* TITLE */}
-        <input
-          name="title"
-          placeholder="Title"
-          className="w-full border p-3 rounded text-gray-700  "
-          onChange={handleChange}
-          required
-
-        />
-
-        {/* BIO */}
-        <textarea
-          name="bio"
-          placeholder="Short Bio"
-          className="w-full border p-3 rounded text-gray-700"
-          onChange={handleChange}
-          required
-        />
-
-        {/* ABOUT */}
-        <textarea
-          name="about"
-          placeholder="About Member"
-          className="w-full border p-3 rounded text-gray-700"
-          onChange={handleChange}
-          required
-        />
-
-        {/* ROLE */}
-        <select
-          name="role"
-          className="w-full border p-3 rounded text-gray-700"
-          onChange={handleChange}
-          required
-        >
-          <option value="member">Member</option>
-          {/* <option value="founder">Founder</option> */}
-        </select>
-
-        {/* PROFILE IMAGE */}
-        <div>
-          <label className="block font-medium text-gray-700 mb-2">Profile Image</label>
-          <input type="file" onChange={(e) => handleImage(e, "profile")} required className="text-gray-700 cursor-pointer rounded bg-[#f0f0f0] border p-2" />
-          {preview.profile && (
-            <img
-              src={preview.profile}
-              className="mt-3 w-24 h-24 rounded-full object-cover "
-            />
-          )}
-        </div>
-
-        {/* COVER IMAGE */}
-        <div>
-          <label className="block font-medium  text-gray-700 mb-2">Cover Image</label>
-          <input type="file" onChange={(e) => handleImage(e, "cover")} required className="text-gray-700 cursor-pointer rounded bg-[#f0f0f0] border p-2" />
-          {preview.cover && (
-            <img
-              src={preview.cover}
-              className="mt-3 w-full h-32 object-cover rounded-lg"
-            />
-          )}
-        </div>
-
-        {/* ABOUT IMAGE */}
-        <div>
-          <label className="block font-medium mb-2 text-gray-700">About Image</label>
-          <input type="file" onChange={(e) => handleImage(e, "about")} required className="text-gray-700 cursor-pointer rounded bg-[#f0f0f0] border p-2" />
-          {preview.about && (
-            <img
-              src={preview.about}
-              className="mt-3 w-full h-32 object-cover rounded-lg"
-            />
-          )}
-        </div>
-
-        {/* SUBMIT */}
         <button
           type="submit"
           disabled={loading}
-          className="bg-[#02025f] text-white px-6 py-3 cursor-pointer rounded hover:bg-[#03038a] transition"
+          className="bg-[#02025f] hover:bg-[#03038a] transition text-white px-6 py-3 rounded-xl"
         >
-          {loading ? "Creating..." : "Create Member"}
+          {loading ? "Saving..." : "Save Changes"}
         </button>
       </form>
     </div>
