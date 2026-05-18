@@ -3,373 +3,428 @@
 import { useEffect, useState } from "react";
 import { useParams, useRouter } from "next/navigation";
 import { supabase } from "@/lib/supabase";
+import CropModal from "@/src/components/CropModal";
 
 export default function EditPage() {
-  const params = useParams();
-  const router = useRouter();
+const params = useParams();
+const router = useRouter();
 
-  const type = params.type as string;
-  const id = params.id as string;
+const type = params.type as string;
+const id = params.id as string;
 
-  const [form, setForm] = useState<any>({});
-  const [loading, setLoading] = useState(false);
+const [form, setForm] = useState<any>({});
+const [loading, setLoading] = useState(false);
 
-  // =========================
-  // IMAGE FILES
-  // =========================
-  const [images, setImages] = useState<any>({
-    profile: null,
-    cover: null,
-    about: null,
+// =========================
+// CROP STATES
+// =========================
+const [cropImage, setCropImage] = useState("");
+
+const [cropType, setCropType] = useState<
+"profile" | "cover" | "about" | null
+
+> (null);
+
+// =========================
+// IMAGE FILES
+// =========================
+const [images, setImages] = useState<any>({
+profile: null,
+cover: null,
+about: null,
+});
+
+// =========================
+// IMAGE PREVIEW
+// =========================
+const [preview, setPreview] = useState<any>({
+profile: "",
+cover: "",
+about: "",
+});
+
+// =========================
+// ASPECT RATIOS
+// =========================
+const aspectRatios = {
+profile: 1 / 1,
+cover: 16 / 5,
+about: 4 / 3,
+};
+
+// =========================
+// FETCH DATA
+// =========================
+useEffect(() => {
+const fetchData = async () => {
+const { data, error } = await supabase
+.from(type)
+.select("*")
+.eq("id", id)
+.single();
+
+  if (error) {
+    console.error(error);
+    return;
+  }
+
+  setForm(data);
+
+  setPreview({
+    profile: data.profile_img || "",
+    cover: data.cover_img || "",
+    about: data.about_img || "",
   });
+};
 
-  // =========================
-  // IMAGE PREVIEW
-  // =========================
-  const [preview, setPreview] = useState<any>({
-    profile: "",
-    cover: "",
-    about: "",
-  });
+if (type && id) {
+  fetchData();
+}
 
-  // =========================
-  // FETCH DATA
-  // =========================
-  useEffect(() => {
-    const fetchData = async () => {
-      const { data, error } = await supabase
-        .from(type)
-        .select("*")
-        .eq("id", id)
-        .single();
+}, [type, id]);
 
-      if (error) {
-        console.error(error);
-        return;
-      }
+// =========================
+// HANDLE TEXT CHANGE
+// =========================
+const handleChange = (
+e: React.ChangeEvent<
+HTMLInputElement | HTMLTextAreaElement | HTMLSelectElement
+>,
+) => {
+setForm({
+...form,
+[e.target.name]: e.target.value,
+});
+};
 
-      setForm(data);
+// =========================
+// HANDLE IMAGE PICK
+// =========================
+const handleImage = (
+e: React.ChangeEvent<HTMLInputElement>,
+imageType: "profile" | "cover" | "about",
+) => {
+const file = e.target.files?.[0];
 
-      // preload old images
-      setPreview({
-        profile: data.profile_img || "",
-        cover: data.cover_img || "",
-        about: data.about_img || "",
-      });
-    };
+if (!file) return;
 
-    if (type && id) {
-      fetchData();
-    }
-  }, [type, id]);
+const imageUrl = URL.createObjectURL(file);
 
-  // =========================
-  // HANDLE TEXT CHANGE
-  // =========================
-  const handleChange = (
-    e: React.ChangeEvent<
-      HTMLInputElement | HTMLTextAreaElement | HTMLSelectElement
-    >,
-  ) => {
-    setForm({
-      ...form,
-      [e.target.name]: e.target.value,
-    });
-  };
+setCropImage(imageUrl);
 
-  // =========================
-  // HANDLE IMAGE CHANGE
-  // =========================
-  const handleImage = (
-    e: React.ChangeEvent<HTMLInputElement>,
-    imageType: "profile" | "cover" | "about",
-  ) => {
-    const file = e.target.files?.[0];
+setCropType(imageType);
 
-    if (!file) return;
+};
 
-    // save actual file
-    setImages((prev: any) => ({
-      ...prev,
-      [imageType]: file,
-    }));
+// =========================
+// HANDLE CROP COMPLETE
+// =========================
+const handleCropDone = async (file: File) => {
+if (!cropType) return;
 
-    // preview new image
-    setPreview((prev: any) => ({
-      ...prev,
-      [imageType]: URL.createObjectURL(file),
-    }));
-  };
+setImages((prev: any) => ({
+  ...prev,
+  [cropType]: file,
+}));
 
-  // =========================
-  // UPLOAD IMAGE
-  // =========================
-  const uploadImage = async (file: File) => {
-    const fileName = `${Date.now()}-${file.name}`;
+setPreview((prev: any) => ({
+  ...prev,
+  [cropType]: URL.createObjectURL(file),
+}));
 
-    const { error } = await supabase.storage
-      .from("members-images")
-      .upload(fileName, file);
+setCropImage("");
 
-    if (error) throw error;
+setCropType(null);
 
-    const { data } = supabase.storage
-      .from("members-images")
-      .getPublicUrl(fileName);
+};
 
-    return data.publicUrl;
-  };
+// =========================
+// UPLOAD IMAGE
+// =========================
+const uploadImage = async (file: File) => {
+const fileName = `${Date.now()}-${file.name}`;
 
-  // =========================
-  // SUBMIT UPDATE
-  // =========================
-  const handleSubmit = async (e: React.FormEvent) => {
-    e.preventDefault();
+const { error } = await supabase.storage
+  .from("members-images")
+  .upload(fileName, file);
 
-    try {
-      setLoading(true);
+if (error) throw error;
 
-      let updatedData = { ...form };
+const { data } = supabase.storage
+  .from("members-images")
+  .getPublicUrl(fileName);
 
-      // upload ONLY changed images
+return data.publicUrl;
 
-      if (images.profile) {
-        updatedData.profile_img = await uploadImage(images.profile);
-      }
+};
 
-      if (images.cover) {
-        updatedData.cover_img = await uploadImage(images.cover);
-      }
+// =========================
+// SUBMIT UPDATE
+// =========================
+const handleSubmit = async (e: React.FormEvent) => {
+e.preventDefault();
 
-      if (images.about) {
-        updatedData.about_img = await uploadImage(images.about);
-      }
+try {
+  setLoading(true);
 
-      const { error } = await supabase
-        .from(type)
-        .update(updatedData)
-        .eq("id", id);
+  let updatedData = { ...form };
 
-      if (error) throw error;
+  if (images.profile) {
+    updatedData.profile_img = await uploadImage(
+      images.profile,
+    );
+  }
 
-      alert("Updated successfully 🎉");
+  if (images.cover) {
+    updatedData.cover_img = await uploadImage(
+      images.cover,
+    );
+  }
 
-      router.push(`/dashboard/${type}`);
-    } catch (err: any) {
-      console.error(err);
-      alert(err.message);
-    } finally {
-      setLoading(false);
-    }
-  };
+  if (images.about) {
+    updatedData.about_img = await uploadImage(
+      images.about,
+    );
+  }
 
-  // =========================
-  // REUSABLE IMAGE FIELD
-  // =========================
-  const ImageField = ({
-    label,
-    previewUrl,
-    type,
-  }: {
-    label: string;
-    previewUrl: string;
-    type: "profile" | "cover" | "about";
-  }) => (
-    <div className="bg-gray-50 border border-gray-200 rounded-2xl p-4 space-y-4">
-      <label className="block text-sm font-semibold text-gray-700">
-        {label}
-      </label>
+  const { error } = await supabase
+    .from(type)
+    .update(updatedData)
+    .eq("id", id);
 
-      {/* EXISTING IMAGE */}
-      {previewUrl && (
-        <div>
-          <p className="text-xs text-gray-500 mb-2">Current Image</p>
+  if (error) throw error;
 
-          <img
-            src={previewUrl}
-            alt={label}
-            className={`object-cover border border-gray-200 ${
-              type === "profile"
-                ? "w-28 h-28 rounded-full"
-                : "w-full h-52 rounded-xl"
-            }`}
-          />
-        </div>
-      )}
+  alert("Updated successfully 🎉");
 
-      {/* NEW IMAGE */}
-      <div>
-        <p className="text-xs text-gray-500 mb-2">Upload New Image</p>
+  router.push(`/dashboard/${type}`);
+} catch (err: any) {
+  console.error(err);
 
-        <input
-          type="file"
-          accept="image/*"
-          onChange={(e) => handleImage(e, type)}
-          className="w-full border border-gray-200 bg-white p-3 rounded-xl text-sm text-gray-700"
-        />
-      </div>
+  alert(err.message);
+} finally {
+  setLoading(false);
+}
+
+};
+
+// =========================
+// REUSABLE IMAGE FIELD
+// =========================
+const ImageField = ({
+label,
+previewUrl,
+type,
+}: {
+label: string;
+previewUrl: string;
+type: "profile" | "cover" | "about";
+}) => ( <div className="bg-gray-50 border border-gray-200 rounded-2xl p-4 space-y-4"> <label className="block text-sm font-semibold text-gray-700">
+{label} </label>
+
+  {previewUrl && (
+    <div>
+      <p className="text-xs text-gray-500 mb-2">
+        Current Image
+      </p>
+
+      <img
+        src={previewUrl}
+        alt={label}
+        className={`object-cover border border-gray-200 ${
+          type === "profile"
+            ? "w-28 h-28 rounded-full"
+            : "w-full h-52 rounded-xl"
+        }`}
+      />
     </div>
-  );
+  )}
 
-  // =========================
-  // MEMBERS FORM
-  // =========================
-  const renderMembers = () => (
-    <>
-      {/* NAME */}
-      <div>
-        <label className="label">Full Name</label>
+  <div>
+    <p className="text-xs text-gray-500 mb-2">
+      Upload New Image
+    </p>
 
-        <input
-          name="name"
-          value={form.name || ""}
-          onChange={handleChange}
-          placeholder="Full Name"
-          className="input"
-        />
-      </div>
+    <input
+      type="file"
+      accept="image/*"
+      onChange={(e) => handleImage(e, type)}
+      className="w-full border border-gray-200 bg-white p-3 rounded-xl text-sm text-gray-700"
+    />
+  </div>
+</div>
 
-      {/* TITLE */}
-      <div>
-        <label className="label">Title</label>
+);
 
-        <input
-          name="title"
-          value={form.title || ""}
-          onChange={handleChange}
-          placeholder="Title"
-          className="input"
-        />
-      </div>
+// =========================
+// MEMBERS FORM
+// =========================
+const renderMembers = () => (
+<> <div> <label className="label">Full Name</label>
 
-      {/* BIO */}
-      <div>
-        <label className="label">Short Bio</label>
+    <input
+      name="name"
+      value={form.name || ""}
+      onChange={handleChange}
+      placeholder="Full Name"
+      className="input"
+    />
+  </div>
 
-        <textarea
-          name="bio"
-          value={form.bio || ""}
-          onChange={handleChange}
-          placeholder="Short Bio"
-          className="input h-28"
-        />
-      </div>
+  <div>
+    <label className="label">Title</label>
 
-      {/* ABOUT */}
-      <div>
-        <label className="label">About</label>
+    <input
+      name="title"
+      value={form.title || ""}
+      onChange={handleChange}
+      placeholder="Title"
+      className="input"
+    />
+  </div>
 
-        <textarea
-          name="about"
-          value={form.about || ""}
-          onChange={handleChange}
-          placeholder="About Member"
-          className="input h-40"
-        />
-      </div>
+  <div>
+    <label className="label">Short Bio</label>
 
-      {/* ROLE */}
-      <div>
-        <label className="label">Role</label>
+    <textarea
+      name="bio"
+      value={form.bio || ""}
+      onChange={handleChange}
+      placeholder="Short Bio"
+      className="input h-28"
+    />
+  </div>
 
-        <select
-          name="role"
-          value={form.role || "member"}
-          onChange={handleChange}
-          className="input"
-        >
-          <option value="member">Member</option>
-        </select>
-      </div>
+  <div>
+    <label className="label">About</label>
 
-      {/* IMAGES */}
-      <div className="grid md:grid-cols-2 gap-6">
-        <ImageField
-          label="Profile Image"
-          previewUrl={preview.profile}
-          type="profile"
-        />
+    <textarea
+      name="about"
+      value={form.about || ""}
+      onChange={handleChange}
+      placeholder="About Member"
+      className="input h-40"
+    />
+  </div>
 
-        <ImageField
-          label="Cover Image"
-          previewUrl={preview.cover}
-          type="cover"
-        />
-      </div>
+  <div>
+    <label className="label">Role</label>
 
-      <ImageField label="About Image" previewUrl={preview.about} type="about" />
-    </>
-  );
+    <select
+      name="role"
+      value={form.role || "member"}
+      onChange={handleChange}
+      className="input"
+    >
+      <option value="member">Member</option>
+    </select>
+  </div>
 
-  // =========================
-  // BLOGS FORM
-  // =========================
-  const renderBlogs = () => (
-    <>
-      {/* TITLE */}
-      <div>
-        <label className="label">Title</label>
+  <div className="grid md:grid-cols-2 gap-6">
+    <ImageField
+      label="Profile Image"
+      previewUrl={preview.profile}
+      type="profile"
+    />
 
-        <input
-          name="title"
-          value={form.title || ""}
-          onChange={handleChange}
-          placeholder="Blog Title"
-          className="input"
-        />
-      </div>
+    <ImageField
+      label="Cover Image"
+      previewUrl={preview.cover}
+      type="cover"
+    />
+  </div>
 
-      {/* CONTENT */}
-      <div>
-        <label className="label">Content</label>
+  <ImageField
+    label="About Image"
+    previewUrl={preview.about}
+    type="about"
+  />
+</>
 
-        <textarea
-          name="content"
-          value={form.content || ""}
-          onChange={handleChange}
-          placeholder="Blog Content"
-          className="input h-56"
-        />
-      </div>
+);
 
-      {/* COVER IMAGE */}
-      <ImageField label="Cover Image" previewUrl={preview.cover} type="cover" />
-    </>
-  );
+// =========================
+// BLOGS FORM
+// =========================
+const renderBlogs = () => (
+<> <div> <label className="label">Title</label>
 
-  return (
-    <div className="max-w-4xl mx-auto px-4 md:px-0 pb-24">
-      {/* PAGE HEADER */}
-      <div className="mb-8">
-        <h1 className="text-3xl font-bold text-[#02025f] capitalize">
-          Edit {type}
-        </h1>
+    <input
+      name="title"
+      value={form.title || ""}
+      onChange={handleChange}
+      placeholder="Blog Title"
+      className="input"
+    />
+  </div>
 
-        <p className="text-gray-500 mt-2">
-          Update information, images and content.
-        </p>
-      </div>
+  <div>
+    <label className="label">Content</label>
 
-      {/* FORM */}
-      <form
-        onSubmit={handleSubmit}
-        className="bg-white border border-gray-100 shadow-sm rounded-3xl p-6 md:p-8 space-y-6"
+    <textarea
+      name="content"
+      value={form.content || ""}
+      onChange={handleChange}
+      placeholder="Blog Content"
+      className="input h-56"
+    />
+  </div>
+
+  <ImageField
+    label="Cover Image"
+    previewUrl={preview.cover}
+    type="cover"
+  />
+</>
+
+);
+
+return ( <div className="max-w-4xl mx-auto px-4 md:px-0 pb-24">
+{/* CROP MODAL */}
+{cropImage && cropType && (
+<CropModal
+image={cropImage}
+aspect={aspectRatios[cropType]}
+onClose={() => {
+setCropImage("");
+setCropType(null);
+}}
+onDone={handleCropDone}
+/>
+)}
+
+  {/* PAGE HEADER */}
+  <div className="mb-8">
+    <h1 className="text-3xl font-bold text-[#02025f] capitalize">
+      Edit {type}
+    </h1>
+
+    <p className="text-gray-500 mt-2">
+      Update information, images and content.
+    </p>
+  </div>
+
+  {/* FORM */}
+  <form
+    onSubmit={handleSubmit}
+    className="bg-white border border-gray-100 shadow-sm rounded-3xl p-6 md:p-8 space-y-6"
+  >
+    {type === "members" && renderMembers()}
+
+    {type === "blogs" && renderBlogs()}
+
+    <div className="pt-4">
+      <button
+        type="submit"
+        disabled={loading}
+        className="bg-[#02025f] hover:bg-[#03038a] transition text-white px-8 py-3 rounded-xl font-medium"
       >
-        {type === "members" && renderMembers()}
-
-        {type === "blogs" && renderBlogs()}
-
-        {/* SUBMIT */}
-        <div className="pt-4">
-          <button
-            type="submit"
-            disabled={loading}
-            className="bg-[#02025f] hover:bg-[#03038a] transition text-white px-8 py-3 rounded-xl font-medium"
-          >
-            {loading ? "Saving Changes..." : "Save Changes"}
-          </button>
-        </div>
-      </form>
+        {loading
+          ? "Saving Changes..."
+          : "Save Changes"}
+      </button>
     </div>
-  );
+  </form>
+</div>
+
+);
 }
