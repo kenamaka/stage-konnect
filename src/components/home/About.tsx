@@ -1,7 +1,7 @@
 "use client";
 
 import { motion } from "framer-motion";
-import { Link } from "react-scroll";
+import Link from "next/link";
 
 export default function AboutSection() {
   return (
@@ -39,24 +39,21 @@ export default function AboutSection() {
             viewport={{ once: true }}
           >
             <h2 className="text-4xl font-bold text-[#02025f] mb-6">
-              A rising tide lifts all ships — only if the ships are connected.
+              A rising tide lifts all ships, only if the ships are connected.
             </h2>
 
             <p className="text-gray-600 leading-relaxed mb-6">
-              Our fellowship is a community of men committed to growing
-              spiritually, strengthening brotherhood, and making a positive
-              impact in our families and society. Through prayer, mentorship,
-              and service, we support one another in becoming better leaders and
-              stronger men of faith.
+              Your life is not a rehearsal, It is a stage and you were born to
+              lead on it!. Your stage is your sphere of influence, your
+              relationships, your skills and your platforms. Every interaction
+              is a performance that shapes perception and builds legacy.
             </p>
 
-            <p className="text-gray-600 leading-relaxed mb-8">
-              Together we build lasting friendships, deepen our faith, and work
-              collectively to uplift our community.
-            </p>
+            
+            
 
             {/* CTA Button */}
-            <Link to="about-page" smooth duration={500}>
+            <Link href="/about">
               <button className="px-7 cursor-pointer py-3 bg-[#02025f] text-white font-medium rounded-lg hover:bg-[#f66700] transition-all duration-300 shadow-md">
                 Find Out More
               </button>
