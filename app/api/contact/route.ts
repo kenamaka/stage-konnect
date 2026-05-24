@@ -15,7 +15,8 @@ export async function POST(req: NextRequest) {
     const resend = new Resend(process.env.RESEND_API_KEY);
 
     const data = await resend.emails.send({
-      from: "Contact Form <contact@resend.dev>",
+      // from: "Contact Form <contact@resend.dev>",
+      from: "Stage Konnect <onboarding@resend.dev>",
       to: "stagekonnecct@gmail.com", // YOUR EMAIL
       replyTo: email,
       subject: `New message from ${name}`,
@@ -36,3 +37,4 @@ export async function POST(req: NextRequest) {
     );
   }
 }
+
