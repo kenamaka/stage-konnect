@@ -33,25 +33,34 @@ export default function ContactSection() {
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
 
+    if (!form.name || !form.email || !form.message) {
+      setStatus({
+        type: "error",
+        message: "All fields are required.",
+      });
+      return;
+    }
+
     setLoading(true);
-    setStatus({
-      type: "",
-      message: "",
-    });
+    setStatus({ type: "", message: "" });
 
     try {
-      const response = await fetch("/api/contact", {
+      const res = await fetch("/api/contact", {
         method: "POST",
         headers: {
           "Content-Type": "application/json",
         },
-        body: JSON.stringify(form),
+        body: JSON.stringify({
+          name: form.name.trim(),
+          email: form.email.trim(),
+          message: form.message.trim(),
+        }),
       });
 
-      const data = await response.json();
+      const data = await res.json();
 
-      if (!response.ok) {
-        throw new Error(data.message || "Something went wrong");
+      if (!res.ok) {
+        throw new Error(data?.error || "Failed to send message");
       }
 
       setStatus({
@@ -59,15 +68,14 @@ export default function ContactSection() {
         message: "Message sent successfully!",
       });
 
-      setForm({
-        name: "",
-        email: "",
-        message: "",
-      });
-    } catch (error: any) {
+      setForm({ name: "", email: "", message: "" });
+    } catch (error: unknown) {
       setStatus({
         type: "error",
-        message: error.message || "Failed to send message",
+        message:
+          error instanceof Error
+            ? error.message
+            : "Something went wrong",
       });
     } finally {
       setLoading(false);
@@ -75,125 +83,91 @@ export default function ContactSection() {
   };
 
   return (
-    <section
-      id="contact"
-      className="relative w-full bg-white py-20 px-6 lg:px-16 pb-6 pt-14 mt-16"
-    >
-      <div className="max-w-6xl mx-auto grid md:grid-cols-2 gap-12 items-start">
-        {/* Left */}
+    <section className="w-full bg-white py-20 px-6 lg:px-16 mt-16">
+      <div className="max-w-6xl mx-auto grid md:grid-cols-2 gap-12">
+
+        {/* LEFT SIDE */}
         <motion.div
-          initial={{ opacity: 0, x: -50 }}
+          initial={{ opacity: 0, x: -40 }}
           whileInView={{ opacity: 1, x: 0 }}
-          transition={{ duration: 0.6 }}
+          transition={{ duration: 0.5 }}
         >
           <h2 className="text-4xl font-bold text-[#02025f] mb-4">
             Contact Us
           </h2>
 
-          <p className="text-lg text-gray-700 mb-8">
-            Have questions, suggestions, or want to get involved? Reach out —
-            we’d love to hear from you.
+          <p className="text-gray-600 mb-8">
+            Have questions or suggestions? Send us a message.
           </p>
 
-          <div className="space-y-6 text-gray-700">
-            <div className="flex items-center gap-4">
-              <div className="bg-[#02025f]/10 p-3 rounded-full">
-                <FiMapPin size={22} className="text-[#02025f]" />
-              </div>
-
-              <p>Sp 41, Apo Resettlement, Abuja, Nigeria.</p>
+          <div className="space-y-5 text-gray-700">
+            <div className="flex items-center gap-3">
+              <FiMapPin className="text-[#02025f]" />
+              <span>Abuja, Nigeria</span>
             </div>
 
-            <div className="flex items-center gap-4">
-              <div className="bg-[#02025f]/10 p-3 rounded-full">
-                <FiMail size={22} className="text-[#02025f]" />
-              </div>
-
-              <p>stagekonnectinfo@gmail.com</p>
+            <div className="flex items-center gap-3">
+              <FiMail className="text-[#02025f]" />
+              <span>stagekonnectinfo@gmail.com</span>
             </div>
 
-            <div className="flex items-center gap-4">
-              <div className="bg-[#02025f]/10 p-3 rounded-full">
-                <FiPhone size={22} className="text-[#02025f]" />
-              </div>
-
-              <p>+234 810 801 8464</p>
+            <div className="flex items-center gap-3">
+              <FiPhone className="text-[#02025f]" />
+              <span>+234 810 801 8464</span>
             </div>
           </div>
         </motion.div>
 
-        {/* Right */}
+        {/* RIGHT SIDE FORM */}
         <motion.form
-          initial={{ opacity: 0, x: 50 }}
-          whileInView={{ opacity: 1, x: 0 }}
-          transition={{ duration: 0.6 }}
           onSubmit={handleSubmit}
+          initial={{ opacity: 0, x: 40 }}
+          whileInView={{ opacity: 1, x: 0 }}
+          transition={{ duration: 0.5 }}
           className="bg-white shadow-lg rounded-2xl p-8 space-y-5"
         >
-          <div>
-            <label className="block text-sm font-medium text-gray-700 mb-1">
-              Name
-            </label>
+          <input
+            name="name"
+            value={form.name}
+            onChange={handleChange}
+            placeholder="Your Name"
+            className="w-full border p-3 rounded-xl"
+          />
 
-            <input
-              type="text"
-              name="name"
-              value={form.name}
-              onChange={handleChange}
-              required
-              placeholder="Your full name"
-              className="w-full border border-gray-300 rounded-xl px-4 py-3 focus:outline-none focus:ring-2 focus:ring-[#02025f]"
-            />
-          </div>
+          <input
+            name="email"
+            type="email"
+            value={form.email}
+            onChange={handleChange}
+            placeholder="Your Email"
+            className="w-full border p-3 rounded-xl"
+          />
 
-          <div>
-            <label className="block text-sm font-medium text-gray-700 mb-1">
-              Email
-            </label>
-
-            <input
-              type="email"
-              name="email"
-              value={form.email}
-              onChange={handleChange}
-              required
-              placeholder="you@example.com"
-              className="w-full border border-gray-300 rounded-xl px-4 py-3 focus:outline-none focus:ring-2 focus:ring-[#02025f]"
-            />
-          </div>
-
-          <div>
-            <label className="block text-sm font-medium text-gray-700 mb-1">
-              Message
-            </label>
-
-            <textarea
-              name="message"
-              value={form.message}
-              onChange={handleChange}
-              required
-              rows={4}
-              placeholder="Write your message here..."
-              className="w-full border border-gray-300 rounded-xl px-4 py-3 focus:outline-none focus:ring-2 focus:ring-[#02025f]"
-            />
-          </div>
+          <textarea
+            name="message"
+            value={form.message}
+            onChange={handleChange}
+            placeholder="Your Message"
+            rows={5}
+            className="w-full border p-3 rounded-xl"
+          />
 
           {status.message && (
-            <div
-              className={`text-sm font-medium ${
+            <p
+              className={`text-sm ${
                 status.type === "success"
                   ? "text-green-600"
                   : "text-red-600"
               }`}
             >
               {status.message}
-            </div>
+            </p>
           )}
 
           <button
             type="submit"
             disabled={loading}
-            className="w-full bg-[#02025f] text-white font-semibold py-3 rounded-xl hover:bg-[#030389] transition disabled:opacity-70"
+            className="w-full bg-[#02025f] text-white py-3 rounded-xl"
           >
             {loading ? "Sending..." : "Send Message"}
           </button>
