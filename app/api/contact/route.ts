@@ -15,7 +15,7 @@ export async function POST(req: NextRequest) {
     const resend = new Resend(process.env.RESEND_API_KEY);
 
     const data = await resend.emails.send({
-      from: "Website Contact <onboarding@resend.dev>",
+      from: "Contact Form <contact@resend.dev>",
       to: "stagekonnecct@gmail.com", // YOUR EMAIL
       replyTo: email,
       subject: `New message from ${name}`,
