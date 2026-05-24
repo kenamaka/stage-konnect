@@ -16,7 +16,7 @@ export async function POST(req: NextRequest) {
 
     const data = await resend.emails.send({
       from: "Website Contact <onboarding@resend.dev>",
-      to: "stagekonnectinfo@gmail.com", // YOUR EMAIL
+      to: "stagekonnecct@gmail.com", // YOUR EMAIL
       replyTo: email,
       subject: `New message from ${name}`,
       html: `
