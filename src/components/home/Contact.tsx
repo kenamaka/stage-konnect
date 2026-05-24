@@ -124,14 +124,14 @@ export default function ContactSection() {
           initial={{ opacity: 0, x: 40 }}
           whileInView={{ opacity: 1, x: 0 }}
           transition={{ duration: 0.5 }}
-          className="bg-white shadow-lg rounded-2xl p-8 space-y-5"
+          className="bg-white shadow-lg rounded-2xl p-8 space-y-5 text-gray-700"
         >
           <input
             name="name"
             value={form.name}
             onChange={handleChange}
             placeholder="Your Name"
-            className="w-full border p-3 rounded-xl"
+            className="w-full border p-3 rounded-xl text-gray-700"
           />
 
           <input
@@ -140,7 +140,7 @@ export default function ContactSection() {
             value={form.email}
             onChange={handleChange}
             placeholder="Your Email"
-            className="w-full border p-3 rounded-xl"
+            className="w-full border p-3 rounded-xl text-gray-700"
           />
 
           <textarea
@@ -149,7 +149,7 @@ export default function ContactSection() {
             onChange={handleChange}
             placeholder="Your Message"
             rows={5}
-            className="w-full border p-3 rounded-xl"
+            className="w-full border p-3 rounded-xl text-gray-700"
           />
 
           {status.message && (
