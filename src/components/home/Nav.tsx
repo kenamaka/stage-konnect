@@ -20,9 +20,9 @@ const Navbar = () => {
 
   const navItems = [
     { name: "Home", href: "/home" },
-    { name: "About", href: "about" },
+    { name: "About", href: "/about" },
     { name: "Events", href: "/event" }, // ✅ updated
-    { name: "Contact", href: "contact" },
+    { name: "Contact", href: "/contact" },
   ];
 
   return (

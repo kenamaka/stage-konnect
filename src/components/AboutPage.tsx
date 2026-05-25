@@ -278,7 +278,9 @@ export default function AboutPage() {
 
               <div className="mt-10 flex flex-col sm:flex-row gap-5 justify-center">
                 <a
-                  href="#register"
+                 href="https://forms.gle/uNjYxoAoeA1A1Q4E8"
+  target="_blank"
+  rel="noopener noreferrer"
                   className="group inline-flex items-center justify-center gap-2 bg-white text-[#02025f] font-semibold px-8 py-4 rounded-full hover:bg-blue-50 transition duration-300"
                 >
                   Become a Member
@@ -290,7 +292,7 @@ export default function AboutPage() {
                 </a>
 
                 <a
-                  href="mailto:stagekonnecct@gmail.com"
+                  href="/contact"
                   className="inline-flex items-center justify-center border border-white/30 text-white px-8 py-4 rounded-full hover:bg-white/10 transition duration-300"
                 >
                   Contact Us

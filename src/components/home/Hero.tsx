@@ -27,14 +27,19 @@ export default function Hero() {
           </p>
 
           <div className="mt-8 flex gap-4">
-            <button className="px-6 py-3 rounded-xl cursor-pointer bg-[#02025f] text-white font-medium hover:bg-indigo-700 transition">
+            {/* <button className="px-6 py-3 rounded-xl cursor-pointer bg-[#02025f] text-white font-medium hover:bg-indigo-700 transition">
               Join Fellowship
-            </button>
+            </button> */}
+            <a
+  href="https://forms.gle/uNjYxoAoeA1A1Q4E8"
+  target="_blank"
+  rel="noopener noreferrer"
+  className="inline-block px-6 py-3 rounded-xl cursor-pointer bg-[#02025f] text-white font-medium hover:bg-indigo-700 transition"
+>
+  Join Fellowship
+</a>
 
-            <button className="px-6 py-3 rounded-xl cursor-pointer border border-gray-300 hover:border-indigo-600 hover:text-indigo-600 transition">
-              Learn More
-            </button>
-          </div>
+           </div>
         </motion.div>
 
         {/* Image Section */}
