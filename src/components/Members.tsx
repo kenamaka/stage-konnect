@@ -73,6 +73,9 @@ export default function Members({ user }: any) {
             <p className="text-gray-600 text-sm leading-relaxed">
               {user.about}
             </p>
+             <p className="text-gray-600 text-sm leading-relaxed">
+              {/* {user.about} */}
+            </p>
           </motion.div>
 
           {/* About Image */}
@@ -81,7 +84,7 @@ export default function Members({ user }: any) {
             className="relative h-[250px] rounded-2xl overflow-hidden shadow-sm border border-gray-100"
           >
             <img
-              src={user.about_img}
+              src={user.about_img || user.profile_img}
               alt="About user"
               className="w-full h-full object-cover"
             />
