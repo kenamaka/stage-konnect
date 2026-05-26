@@ -1,4 +1,3 @@
-
 "use client";
 
 import { useState } from "react";
@@ -12,8 +11,11 @@ export default function CreateMember() {
     name: "",
     title: "",
     bio: "",
-    about: "",
+    // about: "",
     role: "member",
+    pgraph_one: "",
+    pgraph_two: "",
+    pgraph_three: "",
   });
 
   const [images, setImages] = useState({
@@ -32,15 +34,15 @@ export default function CreateMember() {
 
   const [cropImage, setCropImage] = useState("");
 
-const [cropType, setCropType] = useState<
-  "profile" | "cover" | "about" | null
->(null);
+  const [cropType, setCropType] = useState<
+    "profile" | "cover" | "about" | null
+  >(null);
 
-const aspectRatios = {
-  profile: 1 / 1,
-  cover: 16 / 5,
-  about: 4 / 3,
-};
+  const aspectRatios = {
+    profile: 1 / 1,
+    cover: 16 / 5,
+    about: 4 / 3,
+  };
 
   // TEXT INPUT
   const handleChange = (
@@ -53,34 +55,34 @@ const aspectRatios = {
 
   // IMAGE HANDLER
   const handleImage = (
-  e: React.ChangeEvent<HTMLInputElement>,
-  type: "profile" | "cover" | "about",
-) => {
-  const file = e.target.files?.[0];
-  if (!file) return;
+    e: React.ChangeEvent<HTMLInputElement>,
+    type: "profile" | "cover" | "about",
+  ) => {
+    const file = e.target.files?.[0];
+    if (!file) return;
 
-  const imageUrl = URL.createObjectURL(file);
+    const imageUrl = URL.createObjectURL(file);
 
-  setCropImage(imageUrl);
-  setCropType(type);
-};
+    setCropImage(imageUrl);
+    setCropType(type);
+  };
 
-const handleCropDone = async (file: File) => {
-  if (!cropType) return;
+  const handleCropDone = async (file: File) => {
+    if (!cropType) return;
 
-  setImages((prev) => ({
-    ...prev,
-    [cropType]: file,
-  }));
+    setImages((prev) => ({
+      ...prev,
+      [cropType]: file,
+    }));
 
-  setPreview((prev) => ({
-    ...prev,
-    [cropType]: URL.createObjectURL(file),
-  }));
+    setPreview((prev) => ({
+      ...prev,
+      [cropType]: URL.createObjectURL(file),
+    }));
 
-  setCropImage("");
-  setCropType(null);
-};
+    setCropImage("");
+    setCropType(null);
+  };
 
   // UPLOAD FUNCTION
   const uploadImage = async (file: File) => {
@@ -130,7 +132,9 @@ const handleCropDone = async (file: File) => {
           name: form.name,
           title: form.title,
           bio: form.bio,
-          about: form.about,
+          pgraph_one: form.pgraph_one,
+          pgraph_two: form.pgraph_two,
+          pgraph_three: form.pgraph_three,
           role: form.role,
           profile_img: profileUrl,
           cover_img: coverUrl,
@@ -151,20 +155,19 @@ const handleCropDone = async (file: File) => {
     }
   };
 
-  
   return (
     <div className="max-w-3xl mx-auto bg-white p-6 rounded-xl shadow">
       {cropImage && cropType && (
-  <CropModal
-    image={cropImage}
-    aspect={aspectRatios[cropType]}
-    onClose={() => {
-      setCropImage("");
-      setCropType(null);
-    }}
-    onDone={handleCropDone}
-  />
-)}
+        <CropModal
+          image={cropImage}
+          aspect={aspectRatios[cropType]}
+          onClose={() => {
+            setCropImage("");
+            setCropType(null);
+          }}
+          onDone={handleCropDone}
+        />
+      )}
       <h2 className="text-2xl font-bold mb-6 text-[#02025f]">Create Member</h2>
 
       <form onSubmit={handleSubmit} className="space-y-5">
@@ -175,6 +178,7 @@ const handleCropDone = async (file: File) => {
           className="w-full border p-3 rounded text-gray-700"
           onChange={handleChange}
           required
+          value={form.name}
         />
 
         {/* TITLE */}
@@ -183,6 +187,8 @@ const handleCropDone = async (file: File) => {
           placeholder="Title"
           className="w-full border p-3 rounded text-gray-700  "
           onChange={handleChange}
+          value={form.title}
+          required
         />
 
         {/* BIO */}
@@ -191,14 +197,32 @@ const handleCropDone = async (file: File) => {
           placeholder="Short Bio"
           className="w-full border p-3 rounded text-gray-700"
           onChange={handleChange}
+          value={form.bio}
+          required
         />
 
         {/* ABOUT */}
         <textarea
-          name="about"
+          name="pgraph_one"
           placeholder="About Member"
           className="w-full border p-3 rounded text-gray-700"
           onChange={handleChange}
+          value={form.pgraph_one}
+          required
+        />
+        <textarea
+          name="pgraph_two"
+          placeholder="About Member"
+          className="w-full border p-3 rounded text-gray-700"
+          onChange={handleChange}
+          value={form.pgraph_two}
+        />
+        <textarea
+          name="pgraph_three"
+          placeholder="About Member"
+          className="w-full border p-3 rounded text-gray-700"
+          onChange={handleChange}
+          value={form.pgraph_three}
         />
 
         {/* ROLE */}
@@ -206,6 +230,7 @@ const handleCropDone = async (file: File) => {
           name="role"
           className="w-full border p-3 rounded text-gray-700"
           onChange={handleChange}
+          value={form.role}
         >
           <option value="member">Member</option>
           {/* <option value="founder">Founder</option> */}
@@ -213,8 +238,14 @@ const handleCropDone = async (file: File) => {
 
         {/* PROFILE IMAGE */}
         <div>
-          <label className="block font-medium text-gray-700 mb-2">Profile Image</label>
-          <input type="file" onChange={(e) => handleImage(e, "profile")} className="text-gray-700 cursor-pointer rounded bg-[#f0f0f0] border p-2" />
+          <label className="block font-medium text-gray-700 mb-2">
+            Profile Image
+          </label>
+          <input
+            type="file"
+            onChange={(e) => handleImage(e, "profile")}
+            className="text-gray-700 cursor-pointer rounded bg-[#f0f0f0] border p-2"
+          />
           {preview.profile && (
             <img
               src={preview.profile}
@@ -225,8 +256,14 @@ const handleCropDone = async (file: File) => {
 
         {/* COVER IMAGE */}
         <div>
-          <label className="block font-medium  text-gray-700 mb-2">Cover Image</label>
-          <input type="file" onChange={(e) => handleImage(e, "cover")} className="text-gray-700 cursor-pointer rounded bg-[#f0f0f0] border p-2" />
+          <label className="block font-medium  text-gray-700 mb-2">
+            Cover Image
+          </label>
+          <input
+            type="file"
+            onChange={(e) => handleImage(e, "cover")}
+            className="text-gray-700 cursor-pointer rounded bg-[#f0f0f0] border p-2"
+          />
           {preview.cover && (
             <img
               src={preview.cover}
@@ -237,8 +274,14 @@ const handleCropDone = async (file: File) => {
 
         {/* ABOUT IMAGE */}
         <div>
-          <label className="block font-medium mb-2 text-gray-700">About Image</label>
-          <input type="file" onChange={(e) => handleImage(e, "about")} className="text-gray-700 cursor-pointer rounded bg-[#f0f0f0] border p-2" />
+          <label className="block font-medium mb-2 text-gray-700">
+            About Image
+          </label>
+          <input
+            type="file"
+            onChange={(e) => handleImage(e, "about")}
+            className="text-gray-700 cursor-pointer rounded bg-[#f0f0f0] border p-2"
+          />
           {preview.about && (
             <img
               src={preview.about}
