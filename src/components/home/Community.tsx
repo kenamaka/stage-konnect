@@ -50,7 +50,7 @@ export default function Community({ members }: CommunityProps) {
             Our People
           </h2>
           <p className="text-gray-700 mt-5 max-w-2xl">
-            We’re individuals with our own voices, ideas, and crafts—connected
+            We’re individuals with our own voices, ideas, and crafts connected
             by friendship and shared experiences. Take a moment to meet the
             people behind the community.
           </p>

@@ -82,9 +82,9 @@ export default function AboutPage() {
           </p>
 
           <h1 className="text-4xl md:text-6xl font-extrabold text-[#02025f] leading-tight max-w-5xl mx-auto">
-            Your life is not a rehearsal.
+            Your life is not a rehearsal
             <span className="block text-transparent bg-clip-text bg-gradient-to-r from-[#02025f] to-blue-500">
-              It is a stage — and you were born to lead on it.
+              It is a stage and you were born to lead on it.
             </span>
           </h1>
 
