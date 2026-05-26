@@ -50,14 +50,14 @@ export default function Members({ user }: any) {
           <p className="text-gray-600 text-sm mt-4 max-w-2xl">{user.bio}</p>
 
           {/* Stats */}
-          <div className="flex gap-6 mt-5 text-sm text-gray-500">
+          {/* <div className="flex gap-6 mt-5 text-sm text-gray-500">
             <span>
               <strong className="text-gray-900">{user.activities}</strong> Posts
             </span>
             <span>
               <strong className="text-gray-900">{user.impact}</strong> Impacts
             </span>
-          </div>
+          </div> */}
         </div>
       </div>
 
@@ -71,11 +71,23 @@ export default function Members({ user }: any) {
           >
             <h2 className="text-lg font-semibold text-gray-900 mb-3">About</h2>
             <p className="text-gray-600 text-sm leading-relaxed">
-              {user.about}
+              {user.pgraph_one}
             </p>
-             <p className="text-gray-600 text-sm leading-relaxed">
-              {/* {user.about} */}
-            </p>
+            {user.pgraph_two ? (
+              <p className="text-gray-600 text-sm leading-relaxed mt-4">
+                {user.pgraph_two}
+              </p>
+            ) : (
+            null
+            )}
+
+            {user.pgraph_three ? (
+              <p className="text-gray-600 text-sm leading-relaxed mt-4">
+                {user.pgraph_three}
+              </p>
+            ) : (
+            null
+            )}
           </motion.div>
 
           {/* About Image */}

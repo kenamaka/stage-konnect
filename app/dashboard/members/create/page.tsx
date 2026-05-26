@@ -204,7 +204,7 @@ export default function CreateMember() {
         {/* ABOUT */}
         <textarea
           name="pgraph_one"
-          placeholder="About Member"
+          placeholder="Paragraph 1"
           className="w-full border p-3 rounded text-gray-700"
           onChange={handleChange}
           value={form.pgraph_one}
@@ -212,14 +212,14 @@ export default function CreateMember() {
         />
         <textarea
           name="pgraph_two"
-          placeholder="About Member"
+          placeholder="Paragraph 2"
           className="w-full border p-3 rounded text-gray-700"
           onChange={handleChange}
           value={form.pgraph_two}
         />
         <textarea
           name="pgraph_three"
-          placeholder="About Member"
+          placeholder="Paragraph 3"
           className="w-full border p-3 rounded text-gray-700"
           onChange={handleChange}
           value={form.pgraph_three}

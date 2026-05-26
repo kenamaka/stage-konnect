@@ -288,10 +288,24 @@ export default function EditPage() {
         <label className="label">About</label>
 
         <textarea
-          name="about"
-          value={form.about || ""}
+          name="pgraph_one"
+          value={form.pgraph_one || ""}
           onChange={handleChange}
-          placeholder="About Member"
+          placeholder="Paragraph 1"
+          className="input h-40"
+        />
+         <textarea
+          name="pgraph_two"
+          value={form.pgraph_two || ""}
+          onChange={handleChange}
+          placeholder="Paragraph 2"
+          className="input h-40"
+        />
+         <textarea
+          name="pgraph_three"
+          value={form.pgraph_three || ""}
+          onChange={handleChange}
+          placeholder="Paragraph 3"
           className="input h-40"
         />
       </div>
