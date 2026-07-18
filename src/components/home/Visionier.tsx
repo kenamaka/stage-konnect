@@ -75,22 +75,22 @@ export default function Visionier({user}: UserProps) {
                       </motion.div>
             
                       {/* Floating Card 3 */}
-                      <motion.div
+                      {/* <motion.div
                         animate={{ y: [0, -10, 0] }}
                         transition={{ repeat: Infinity, duration: 4.5 }}
                         className="absolute -bottom-8 left-10 bg-white shadow-xl rounded-xl px-4 py-3"
                       >
                         <p className="text-sm text-gray-500">Achievement</p>
                         <p className="font-semibold text-[#02025f]">{user[0] ? user[0].activities + "+": "Founder"}</p>
-                      </motion.div>
+                      </motion.div> */}
 
             {/* floating highlight */}
-            <div className="absolute -bottom-6 -right-6 bg-white shadow-lg rounded-xl px-6 py-4">
+            {/* <div className="absolute -bottom-6 -right-6 bg-white shadow-lg rounded-xl px-6 py-4">
               <p className="text-sm text-gray-500">Impact</p>
               <p className="text-lg font-semibold text-[#02025f]">
                 {`${user[0] ? user[0].impact + "+": "Founder Achievements"}`}
               </p>
-            </div>
+            </div> */}
           </motion.div>
 
           {/* Text */}

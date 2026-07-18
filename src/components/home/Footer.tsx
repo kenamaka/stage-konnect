@@ -63,19 +63,20 @@ const Footer = () => {
           <div>
             <h4 className="text-lg font-semibold mb-4">Connect With Us</h4>
             <div className="flex gap-4">
-              <Link
+              {/* <Link
                 href="#"
                 className="bg-white/10 hover:bg-white/20 p-3 rounded-full transition-all"
               >
                 <AiOutlineFacebook size={20} />
-              </Link>
+              </Link> */}
               <Link
-                href="#"
+                href="https://www.instagram.com/stagekonnect?igsh=YmswMXZicXU1aHZ0&utm_source=qr"
                 className="bg-white/10 hover:bg-white/20 p-3 rounded-full transition-all"
+                target="_blank"
               >
                 <AiOutlineInstagram size={20} />
               </Link>
-              <Link
+              {/* <Link
                 href="#"
                 className="bg-white/10 hover:bg-white/20 p-3 rounded-full transition-all"
               >
@@ -92,7 +93,7 @@ const Footer = () => {
                 className="bg-white/10 hover:bg-white/20 p-3 rounded-full transition-all"
               >
                 <SiTiktok size={20} />
-              </Link>
+              </Link> */}
             </div>
           </div>
         </div>

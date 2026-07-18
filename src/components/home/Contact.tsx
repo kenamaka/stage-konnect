@@ -108,7 +108,7 @@ export default function ContactSection() {
 
             <div className="flex items-center gap-3">
               <FiMail className="text-[#02025f]" />
-              <span>stagekonnectinfo@gmail.com</span>
+              <span>stagekonnecct@gmail.com</span>
             </div>
 
             <div className="flex items-center gap-3">
